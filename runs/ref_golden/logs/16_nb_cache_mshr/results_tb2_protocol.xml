@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_mandatory_hit_under_miss" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb2_protocol.py" lineno="7" time="0.018170595169067383" sim_time_ns="362.001" ratio_time="19922.352384816237" />
+    <testcase name="test_mandatory_miss_under_miss_and_ooo_axi_returns" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb2_protocol.py" lineno="49" time="0.012842416763305664" sim_time_ns="322.001" ratio_time="25073.240180154087" />
+    <testcase name="test_mshr_secondary_miss_coalescing_and_merged_store_to_load" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb2_protocol.py" lineno="84" time="0.015578508377075195" sim_time_ns="432.001" ratio_time="27730.575324895548" />
+    <testcase name="test_victim_write_buffer_coherency_no_stale_ram_read" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb2_protocol.py" lineno="117" time="0.03568148612976074" sim_time_ns="832.001" ratio_time="23317.4424679037" />
+    <testcase name="test_same_set_three_way_conflict_integrity" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb2_protocol.py" lineno="152" time="0.022549152374267578" sim_time_ns="542.0010000000002" ratio_time="24036.424562837034" />
+  </testsuite>
+</testsuites>

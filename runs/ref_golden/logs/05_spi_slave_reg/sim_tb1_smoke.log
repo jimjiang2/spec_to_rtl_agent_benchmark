@@ -1,0 +1,48 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb1_smoke.xml
+MODULE=testcase.tb1_smoke TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/05_spi_slave_reg/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:28 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_reset_zeroed_regs
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_mode0_n1_single_rw
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_mode0_n1_auto_inc_burst
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_invalid_nop_opcode_ignored
+     0.00ns INFO     cocotb.regression                  running test_reset_zeroed_regs (1/4)
+                                                          Verify MISO idles low and registers read 0 after async reset.
+  3360.00ns INFO     cocotb.regression                  test_reset_zeroed_regs passed
+  3360.00ns INFO     cocotb.regression                  running test_mode0_n1_single_rw (2/4)
+                                                          Single-byte write and readback on Mode 0, N_BYTES=1.
+  8560.00ns INFO     cocotb.regression                  test_mode0_n1_single_rw passed
+  8560.00ns INFO     cocotb.regression                  running test_mode0_n1_auto_inc_burst (3/4)
+                                                          Write 8 consecutive bytes with auto-increment, then read them back in one burst.
+ 15180.00ns INFO     cocotb.regression                  test_mode0_n1_auto_inc_burst passed
+ 15180.00ns INFO     cocotb.regression                  running test_invalid_nop_opcode_ignored (4/4)
+                                                          Verify non-0x00/0x01 opcodes neither corrupt registers nor drive non-zero MISO.
+ 19300.00ns INFO     cocotb.regression                  test_invalid_nop_opcode_ignored passed
+ 19300.00ns INFO     cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** testcase.tb1_smoke.test_reset_zeroed_regs            PASS        3360.00           0.02     141584.19  **
+                                                        ** testcase.tb1_smoke.test_mode0_n1_single_rw           PASS        5200.00           0.03     169152.74  **
+                                                        ** testcase.tb1_smoke.test_mode0_n1_auto_inc_burst      PASS        6620.00           0.05     125687.12  **
+                                                        ** testcase.tb1_smoke.test_invalid_nop_opcode_ignored   PASS        4120.00           0.02     177646.23  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                    19300.00           0.14     136170.48  **
+                                                        ************************************************************************************************************
+                                                        
+$finish at simulation time             19300004
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 19300004 ps
+CPU Time:      0.630 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:28:01 2026

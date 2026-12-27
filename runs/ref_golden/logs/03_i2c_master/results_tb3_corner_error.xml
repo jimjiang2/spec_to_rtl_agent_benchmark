@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_external_multimaster_bus_busy_snooping_and_deferred_start" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb3_corner_error.py" lineno="29" time="0.10735464096069336" sim_time_ns="3212.001" ratio_time="29919.53558091668" />
+    <testcase name="test_9scl_stuck_sda_bus_recovery_pass_and_fail" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb3_corner_error.py" lineno="61" time="0.0638113021850586" sim_time_ns="2052.001" ratio_time="32157.328400053804" />
+    <testcase name="test_nack_auto_stop_and_clock_stretch_timeout" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb3_corner_error.py" lineno="91" time="0.17306137084960938" sim_time_ns="5692.001" ratio_time="32890.072302422464" />
+    <testcase name="test_multimaster_arbitration_lost" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb3_corner_error.py" lineno="126" time="0.023024797439575195" sim_time_ns="752.0010000000002" ratio_time="32660.482767481604" />
+    <testcase name="test_mid_transaction_async_reset" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb3_corner_error.py" lineno="148" time="0.09555792808532715" sim_time_ns="3054.0009999999984" ratio_time="31959.68206084345" />
+  </testsuite>
+</testsuites>

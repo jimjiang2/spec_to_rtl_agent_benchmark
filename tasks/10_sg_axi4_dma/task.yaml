@@ -1,0 +1,32 @@
+id: 10_sg_axi4_dma
+title: 4-Channel Scatter-Gather AXI4 DMA Engine (Unaligned Realignment, 4KB Split, WRR)
+tier: L3
+difficulty_weight: 1.5
+top_module: sg_axi4_dma
+category: dma_engine
+description: 4-channel scatter-gather AXI4 DMA engine with APB4 CSR, linked-list descriptor fetching, arbitrary unaligned src/dst byte-lane realignment, strict 4KB boundary & MAX_BURST splitting, weighted round-robin arbitration, per-channel abort, and SLVERR isolation.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset values & CSR R/W, single aligned descriptor copy, 2-descriptor linked-list chain, 0-byte skip descriptor
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 4
+    timeout_sec: 180
+    description: All 16 (src[1:0] x dst[1:0]) unaligned byte-lane combinations without neighbor corruption, strict 4KB boundary burst splitting, MAX_BURST limits, 4-channel WRR weighted interleaving
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: 1-byte / 3-byte / odd-length copies across 4KB boundary, mid-chain channel ABORT while other channels finish cleanly, AXI SLVERR isolated to faulting channel with CH_ERR IRQ, heavy AXI4 stalls & mid-burst reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 4-channel concurrent randomized scatter-gather chains with unaligned addresses, 4KB crossings, and AXI stalls vs byte-exact golden memory scoreboard + strict AXI4 4KB checker

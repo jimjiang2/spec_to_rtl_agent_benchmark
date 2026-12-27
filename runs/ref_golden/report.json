@@ -1,0 +1,3753 @@
+{
+  "benchmark_name": "rtl-coding-benchmark",
+  "benchmark_version": "4.0",
+  "meta": {
+    "run_id": "ref_golden",
+    "timestamp": "2026-12-26T07:26:19",
+    "agent": "golden",
+    "model": "ref_rtl",
+    "mode": "ref_golden",
+    "seed": 312,
+    "submission_dir": "tasks/*/ref_rtl",
+    "notes": "Full 17-task v4.0 Golden Reference verification"
+  },
+  "num_tasks": 17,
+  "compiled_tasks": 17,
+  "full_pass_tasks": 17,
+  "compile_rate_pct": 100.0,
+  "full_pass_rate_pct": 100.0,
+  "overall_score": 100.0,
+  "overall_strict_score": 100.0,
+  "tier_summaries": {
+    "Base": {
+      "tier": "Base",
+      "num_tasks": 3,
+      "compiled_tasks": 3,
+      "full_pass_tasks": 3,
+      "avg_score": 100.0,
+      "avg_strict_score": 100.0
+    },
+    "L2": {
+      "tier": "L2",
+      "num_tasks": 4,
+      "compiled_tasks": 4,
+      "full_pass_tasks": 4,
+      "avg_score": 100.0,
+      "avg_strict_score": 100.0
+    },
+    "L3": {
+      "tier": "L3",
+      "num_tasks": 3,
+      "compiled_tasks": 3,
+      "full_pass_tasks": 3,
+      "avg_score": 100.0,
+      "avg_strict_score": 100.0
+    },
+    "L4": {
+      "tier": "L4",
+      "num_tasks": 3,
+      "compiled_tasks": 3,
+      "full_pass_tasks": 3,
+      "avg_score": 100.0,
+      "avg_strict_score": 100.0
+    },
+    "L5": {
+      "tier": "L5",
+      "num_tasks": 4,
+      "compiled_tasks": 4,
+      "full_pass_tasks": 4,
+      "avg_score": 100.0,
+      "avg_strict_score": 100.0
+    }
+  },
+  "failure_taxonomy": {},
+  "task_results": [
+    {
+      "task_id": "01_uart_ctrl",
+      "title": "Industrial UART Controller (Fractional 16x Baud, Majority-Vote Noise Filter, RTS/CTS, Break, Timeout)",
+      "tier": "L2",
+      "difficulty_weight": 1.0,
+      "top_module": "uart_ctrl",
+      "rtl_files": [
+        "uart_ctrl.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 7.123,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.69,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_values",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.029520750045776367,
+              "sim_time_ns": 192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_csr_rw_and_pstrb",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.005368232727050781,
+              "sim_time_ns": 212.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_loopback_8n1",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.04067873954772949,
+              "sim_time_ns": 1732.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_external_8n1_tx_and_rx",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.09346866607666016,
+              "sim_time_ns": 3562.0009999999997,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 5.627,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_fractional_baud_rates",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.5237267017364502,
+              "sim_time_ns": 22222.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_5_6_7_8_bit_data_widths",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.26619648933410645,
+              "sim_time_ns": 11892.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_even_odd_mark_space_parity_and_2stop",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 1.499530553817749,
+              "sim_time_ns": 65292.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_hardware_rts_cts_flow_control",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.1631150245666504,
+              "sim_time_ns": 7232.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_rx_idle_timeout_interrupt",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.09678292274475098,
+              "sim_time_ns": 4452.001000000004,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.281,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_majority_vote_noise_glitch_rejection",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.05511069297790527,
+              "sim_time_ns": 2092.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_line_break_generation_and_detection",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.09447431564331055,
+              "sim_time_ns": 4422.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_framing_parity_and_overrun_errors",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.662755012512207,
+              "sim_time_ns": 31792.000999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_fifo_clear_full_and_empty_guards",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.014259576797485352,
+              "sim_time_ns": 552.0010000000038,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_frame_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.04373359680175781,
+              "sim_time_ns": 2184.0009999999966,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 9.131,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_fractional_configs_with_noise_and_cts",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 4.788518905639648,
+              "sim_time_ns": 231572.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_loopback_fractional_burst",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 1.6990461349487305,
+              "sim_time_ns": 73732.00099999999,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "02_spi_master",
+      "title": "Industrial Quad-SPI (QSPI) Master Controller (1/2/4-bit, 4-Phase, Live Clock-Gating)",
+      "tier": "L2",
+      "difficulty_weight": 1.0,
+      "top_module": "spi_master",
+      "rtl_files": [
+        "spi_master.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.443,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.845,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_defaults",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.0065898895263671875,
+              "sim_time_ns": 122.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_csr_read_write",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.005871772766113281,
+              "sim_time_ns": 202.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_bit_full_duplex_mode0",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.04337477684020996,
+              "sim_time_ns": 1522.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_qspi_4phase_write_and_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.09127998352050781,
+              "sim_time_ns": 3082.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.493,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_all_four_cpol_cpha_modes",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.3686830997467041,
+              "sim_time_ns": 13312.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_dual_and_quad_mixed_phase_widths",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.16165375709533691,
+              "sim_time_ns": 4972.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_dummy_cycle_counts_and_hiz_check",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.06514358520507812,
+              "sim_time_ns": 2312.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_four_cs_lines_and_setup_hold_delays",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.08451485633850098,
+              "sim_time_ns": 3032.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_lsb_first_1bit_2bit_4bit",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.08197593688964844,
+              "sim_time_ns": 2462.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.354,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_live_sclk_clock_gating_48byte_tx_and_rx",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.44033026695251465,
+              "sim_time_ns": 14542.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_clk_div_zero_max_speed",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.09806394577026367,
+              "sim_time_ns": 3312.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_transfer_abort_and_clean_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.04516863822937012,
+              "sim_time_ns": 1652.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_fifo_guards_clear_and_w1c",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.02308201789855957,
+              "sim_time_ns": 802.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_transfer_async_reset",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.03209638595581055,
+              "sim_time_ns": 1174.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 6.604,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_qspi_transactions",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.5347743034362793,
+              "sim_time_ns": 87102.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_long_streaming_bursts",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 1.3417978286743164,
+              "sim_time_ns": 47292.001000000004,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "03_i2c_master",
+      "title": "Industrial I2C / SMBus Master Controller (7/10-bit, PEC CRC-8, Multi-Master Snoop, 9-SCL Bus Recovery)",
+      "tier": "L2",
+      "difficulty_weight": 1.0,
+      "top_module": "i2c_master",
+      "rtl_files": [
+        "i2c_master.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.563,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.244,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_hiz_and_defaults",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.008763551712036133,
+              "sim_time_ns": 172.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_csr_read_write_and_strobes",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.009402275085449219,
+              "sim_time_ns": 252.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_7bit_single_byte_write_and_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.16122961044311523,
+              "sim_time_ns": 5092.000999999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_smbus_pec_write_and_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.3230748176574707,
+              "sim_time_ns": 9492.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.336,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_multibyte_burst_write_and_read",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.6576528549194336,
+              "sim_time_ns": 20492.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_repeated_start_chained_smbus_pec",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.22407913208007812,
+              "sim_time_ns": 7192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_10bit_addressing_write_read_and_pec",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.4688420295715332,
+              "sim_time_ns": 15012.000999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_prescaler_variants_and_addr_probe",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.14100003242492676,
+              "sim_time_ns": 4252.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_pec_mismatch_error_detection",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.14974617958068848,
+              "sim_time_ns": 4812.000999999997,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.081,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_external_multimaster_bus_busy_snooping_and_deferred_start",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.10735464096069336,
+              "sim_time_ns": 3212.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_9scl_stuck_sda_bus_recovery_pass_and_fail",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.0638113021850586,
+              "sim_time_ns": 2052.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_nack_auto_stop_and_clock_stretch_timeout",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.17306137084960938,
+              "sim_time_ns": 5692.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_multimaster_arbitration_lost",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.023024797439575195,
+              "sim_time_ns": 752.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_transaction_async_reset",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.09555792808532715,
+              "sim_time_ns": 3054.0009999999984,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 7.318,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_multislave_smbus_pec_and_stretch",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.8213424682617188,
+              "sim_time_ns": 89772.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_repeated_start_and_external_master_interleave",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 1.783149242401123,
+              "sim_time_ns": 56852.001000000004,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "04_axi4_apb4_bridge",
+      "title": "Full AXI4 Burst to 4-Slave APB4 Protocol Bridge (FIXED/INCR/WRAP, ID, DECERR, Timeout)",
+      "tier": "L2",
+      "difficulty_weight": 1.0,
+      "top_module": "axi4_apb4_bridge",
+      "rtl_files": [
+        "axi4_apb4_bridge.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.199,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.679,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_pin_levels",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.005538463592529297,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_beat_all_four_apb_slaves",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.021940946578979492,
+              "sim_time_ns": 472.00100000000003,
+              "failure_message": ""
+            },
+            {
+              "name": "test_pstrb_and_pprot_propagation",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.008662700653076172,
+              "sim_time_ns": 222.00100000000003,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_4beat_incr_burst",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.014087915420532227,
+              "sim_time_ns": 352.00099999999986,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.782,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_wrap_and_fixed_bursts",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.030922889709472656,
+              "sim_time_ns": 632.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_narrow_and_unaligned_size_bursts",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.013130426406860352,
+              "sim_time_ns": 322.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_cross_slave_boundary_incr_burst",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.014150857925415039,
+              "sim_time_ns": 352.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_aw_w_arrival_orders",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.024797916412353516,
+              "sim_time_ns": 572.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_concurrent_rw_fair_arbitration",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.018750667572021484,
+              "sim_time_ns": 362.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.795,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_unmapped_decerr_no_psel_and_w_drain",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.013798236846923828,
+              "sim_time_ns": 212.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_sticky_bresp_precedence_and_perbeat_rresp",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.017283916473388672,
+              "sim_time_ns": 422.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_pready_bready_rready_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.038886308670043945,
+              "sim_time_ns": 972.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_perbeat_apb_hang_timeout_and_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.02951645851135254,
+              "sim_time_ns": 662.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_burst_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.011219978332519531,
+              "sim_time_ns": 304.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.524,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_4slave_bursts_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.48538780212402344,
+              "sim_time_ns": 12102.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_long_wrap16_and_incr16_bursts",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.3733689785003662,
+              "sim_time_ns": 8952.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "05_spi_slave_reg",
+      "title": "4-Wire SCLK-Clocked Parameterized SPI Slave Register File",
+      "tier": "Base",
+      "difficulty_weight": 0.5,
+      "top_module": "spi_slave_reg",
+      "rtl_files": [
+        "spi_slave_reg.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.258,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.881,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_zeroed_regs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.023731470108032227,
+              "sim_time_ns": 3360.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mode0_n1_single_rw",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.030741453170776367,
+              "sim_time_ns": 5200.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mode0_n1_auto_inc_burst",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.05267047882080078,
+              "sim_time_ns": 6620.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_invalid_nop_opcode_ignored",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.023192167282104492,
+              "sim_time_ns": 4120.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.364,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_all_four_cpol_cpha_modes_n1",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.1886427402496338,
+              "sim_time_ns": 31300.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_n_bytes_2_mode0",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.0718221664428711,
+              "sim_time_ns": 12380.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_n_bytes_2_mode3",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.056572914123535156,
+              "sim_time_ns": 9820.000999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_long_continuous_burst_64_words",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.25058794021606445,
+              "sim_time_ns": 42460.001000000004,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.073,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_address_wrap_around",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.11727786064147949,
+              "sim_time_ns": 19660.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_unlimited_length_burst_gt_depth",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 1.1609055995941162,
+              "sim_time_ns": 199900.00100000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_early_cs_n_abort_no_corruption",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.03115105628967285,
+              "sim_time_ns": 5600.000999999989,
+              "failure_message": ""
+            },
+            {
+              "name": "test_async_reset_clears_regs_and_recovers",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.05022859573364258,
+              "sim_time_ns": 8780.00099999999,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 8.68,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_all_4_modes_n1_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 3.005423069000244,
+              "sim_time_ns": 518900.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_n2_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.9792211055755615,
+              "sim_time_ns": 520420.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "06_i2c_slave_scl",
+      "title": "7-bit I2C Slave Register File (Pure SCL-Clocked)",
+      "tier": "Base",
+      "difficulty_weight": 0.5,
+      "top_module": "i2c_slave_scl",
+      "rtl_files": [
+        "i2c_slave_scl.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.258,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.813,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_hiz_and_zero_regs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.035602569580078125,
+              "sim_time_ns": 51275.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_write_and_sr_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.03959226608276367,
+              "sim_time_ns": 67900.00099999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_multibyte_burst_auto_inc",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.058362722396850586,
+              "sim_time_ns": 97150.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_wrong_slave_id_nack",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.01273345947265625,
+              "sim_time_ns": 21900.00099999999,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.333,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_write_then_sr_read_different_offset",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.03881430625915527,
+              "sim_time_ns": 60775.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_chained_repeated_starts_rw",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.05808687210083008,
+              "sim_time_ns": 98275.00100000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_current_address_read_auto_inc",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.05271267890930176,
+              "sim_time_ns": 90275.00099999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_full_256_byte_register_sweep",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 1.4114537239074707,
+              "sim_time_ns": 2329150.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.844,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_address_wrap_0xff_to_0x00",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.0625309944152832,
+              "sim_time_ns": 98525.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_pointer_only_write_does_not_overwrite_mem",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.025366783142089844,
+              "sim_time_ns": 43525.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_other_slave_traffic_preserves_reg_ptr",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.03858184814453125,
+              "sim_time_ns": 66900.00099999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_async_reset_mid_transaction_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.05367755889892578,
+              "sim_time_ns": 91025.00100000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 5.407,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/06_i2c_slave_scl/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_mixed_i2c_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 1.6103744506835938,
+              "sim_time_ns": 2636025.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_chained_sr_stress",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 1.142054557800293,
+              "sim_time_ns": 1797650.0010000002,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "07_i2c_slave_sync",
+      "title": "7-bit I2C Slave Register File (36MHz Sync Clock, up to 3MHz SCL)",
+      "tier": "Base",
+      "difficulty_weight": 0.5,
+      "top_module": "i2c_slave_sync",
+      "rtl_files": [
+        "i2c_slave_sync.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.254,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.569,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_hiz_and_zero_regs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.5844237804412842,
+              "sim_time_ns": 102155.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_1mhz_single_write_and_sr_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.7685277462005615,
+              "sim_time_ns": 135405.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_burst_auto_inc",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.4293324947357178,
+              "sim_time_ns": 64904.74299999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_wrong_slave_id_nack",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.09210515022277832,
+              "sim_time_ns": 14738.277000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 18.412,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_multi_frequency_scl_sweep",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 4.774766445159912,
+              "sim_time_ns": 838904.743,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_write_then_sr_read",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.25591325759887695,
+              "sim_time_ns": 40654.83999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_chained_repeated_starts",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.41400837898254395,
+              "sim_time_ns": 65654.73999999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_current_address_read",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.38156628608703613,
+              "sim_time_ns": 60321.42800000007,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_full_256_byte_sweep",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 9.923269748687744,
+              "sim_time_ns": 1552898.7909999997,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 6.373,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_3mhz_address_wrap_0xff_to_0x00",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.425142765045166,
+              "sim_time_ns": 65821.406,
+              "failure_message": ""
+            },
+            {
+              "name": "test_3mhz_async_phase_offset_sweep",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 2.6101813316345215,
+              "sim_time_ns": 405434.381,
+              "failure_message": ""
+            },
+            {
+              "name": "test_wrong_id_preserves_reg_ptr",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.2767305374145508,
+              "sim_time_ns": 44738.15700000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_async_reset_mid_transaction_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.394284725189209,
+              "sim_time_ns": 61014.76000000001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 26.441,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_mixed_speed_i2c_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 16.41394567489624,
+              "sim_time_ns": 2779525.222,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_3mhz_chained_sr_stress",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 7.34592604637146,
+              "sim_time_ns": 1162567.0189999999,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "08_async_pkt_fifo",
+      "title": "Dual-Clock Packet-Aware Async AXI-Stream FIFO (Store-and-Forward + Atomic Drop)",
+      "tier": "L3",
+      "difficulty_weight": 1.5,
+      "top_module": "async_pkt_fifo",
+      "rtl_files": [
+        "async_pkt_fifo.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.261,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.714,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.01163792610168457,
+              "sim_time_ns": 102.101,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_multibeat_packet",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.017641305923461914,
+              "sim_time_ns": 294.651,
+              "failure_message": ""
+            },
+            {
+              "name": "test_store_and_forward_gating",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.019818544387817383,
+              "sim_time_ns": 445.10099999999994,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_beat_packets",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.027861356735229492,
+              "sim_time_ns": 493.15099999999995,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.585,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_fast_write_slow_read_7to1",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.2834298610687256,
+              "sim_time_ns": 5316.601,
+              "failure_message": ""
+            },
+            {
+              "name": "test_slow_write_fast_read_1to7",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.18855786323547363,
+              "sim_time_ns": 3356.6009999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_irrational_clock_ratio_backpressure",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.3118417263031006,
+              "sim_time_ns": 4949.766000000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_full_capacity_64beat_packet",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.11527705192565918,
+              "sim_time_ns": 1734.6509999999998,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.904,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_atomic_drop_on_tuser_err_positions",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.03551530838012695,
+              "sim_time_ns": 472.251,
+              "failure_message": ""
+            },
+            {
+              "name": "test_drop_on_overflow_atomic_rollback",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.07027339935302734,
+              "sim_time_ns": 1505.101,
+              "failure_message": ""
+            },
+            {
+              "name": "test_oversized_packet_drop_no_deadlock",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.07218122482299805,
+              "sim_time_ns": 1135.151,
+              "failure_message": ""
+            },
+            {
+              "name": "test_err_priority_over_overflow",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.037917375564575195,
+              "sim_time_ns": 795.1009999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_packet_dual_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.022359848022460938,
+              "sim_time_ns": 372.7010000000005,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.247,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/08_async_pkt_fifo/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_backpressure_and_errors_fast_to_slow",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.9545435905456543,
+              "sim_time_ns": 16177.426,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_drop_on_overflow_and_errors",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.6963636875152588,
+              "sim_time_ns": 9646.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "09_wb_cache_ctrl",
+      "title": "2-Way Set-Associative Write-Back Cache Controller (AXI4 Burst, LRU, Coherent NC Bypass)",
+      "tier": "L3",
+      "difficulty_weight": 1.5,
+      "top_module": "wb_cache_ctrl",
+      "rtl_files": [
+        "wb_cache_ctrl.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.591,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.822,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.012092828750610352,
+              "sim_time_ns": 72.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_read_miss_refill_and_hit",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.022633075714111328,
+              "sim_time_ns": 272.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_write_allocate_and_wstrb_hit",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.011296510696411133,
+              "sim_time_ns": 182.00100000000003,
+              "failure_message": ""
+            },
+            {
+              "name": "test_non_cacheable_bypass",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.011049747467041016,
+              "sim_time_ns": 182.00099999999998,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.959,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_exact_2way_lru_eviction",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.04000353813171387,
+              "sim_time_ns": 452.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_dirty_eviction_writeback_before_refill",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.025429487228393555,
+              "sim_time_ns": 372.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_flush_all_writes_back_all_dirty_and_keeps_valid",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.09651041030883789,
+              "sim_time_ns": 1622.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_invalidate_line_discards_without_wb",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.017099380493164062,
+              "sim_time_ns": 292.00099999999975,
+              "failure_message": ""
+            },
+            {
+              "name": "test_coherent_nc_access_hitting_cached_lines",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.028638839721679688,
+              "sim_time_ns": 482.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.177,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_heavy_axi4_channel_stalls",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.18326520919799805,
+              "sim_time_ns": 3192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_cpu_resp_ready_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.0271761417388916,
+              "sim_time_ns": 472.00099999999975,
+              "failure_message": ""
+            },
+            {
+              "name": "test_axi_slverr_propagation",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.016887426376342773,
+              "sim_time_ns": 292.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_same_set_thrashing_partial_wstrb",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.20677638053894043,
+              "sim_time_ns": 3782.0009999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_miss_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.015588760375976562,
+              "sim_time_ns": 286.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 6.004,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_400_ops_golden_memory_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.9566497802734375,
+              "sim_time_ns": 52372.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_invalidate_and_external_dma_coherency",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.3494069576263428,
+              "sim_time_ns": 5552.001000000004,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "10_sg_axi4_dma",
+      "title": "4-Channel Scatter-Gather AXI4 DMA Engine (Unaligned Realignment, 4KB Split, WRR)",
+      "tier": "L3",
+      "difficulty_weight": 1.5,
+      "top_module": "sg_axi4_dma",
+      "rtl_files": [
+        "sg_axi4_dma.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.526,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.954,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_values",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.03280472755432129,
+              "sim_time_ns": 152.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_aligned_descriptor_copy",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.048666954040527344,
+              "sim_time_ns": 572.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_linked_list_2_descriptor_chain",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.07325506210327148,
+              "sim_time_ns": 852.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_zero_length_skip_descriptor",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.04047727584838867,
+              "sim_time_ns": 442.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.492,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_all_16_unaligned_src_dst_combinations",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.449268102645874,
+              "sim_time_ns": 7432.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_strict_4kb_boundary_burst_splitting",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.0649261474609375,
+              "sim_time_ns": 902.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_max_burst_limit_enforced",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.05778026580810547,
+              "sim_time_ns": 752.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_4channel_wrr_weighted_interleaving",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.22993111610412598,
+              "sim_time_ns": 3822.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.96,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_tiny_1byte_and_3byte_4kb_crossing_copies",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.06780028343200684,
+              "sim_time_ns": 842.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_chain_abort_isolates_other_channels",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.08594512939453125,
+              "sim_time_ns": 1332.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_axi_slverr_isolated_to_faulting_channel",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.0617527961730957,
+              "sim_time_ns": 862.0010000000002,
+              "failure_message": ""
+            },
+            {
+              "name": "test_heavy_stalls_and_mid_burst_reset",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.06207132339477539,
+              "sim_time_ns": 914.0009999999997,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.882,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/10_sg_axi4_dma/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_4channel_concurrent_random_sg_chains",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.6417205333709717,
+              "sim_time_ns": 11622.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_back_to_back_restarts",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.5080404281616211,
+              "sim_time_ns": 8872.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "11_can20b_ctrl",
+      "title": "Industrial CAN 2.0B Protocol Controller (Stuffing, CRC-15, Arbitration, TEC/REC)",
+      "tier": "L4",
+      "difficulty_weight": 3.5,
+      "top_module": "can20b_ctrl",
+      "rtl_files": [
+        "can20b_ctrl.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.506,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.058,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_defaults",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.009035348892211914,
+              "sim_time_ns": 172.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_11bit_standard_tx",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.15015268325805664,
+              "sim_time_ns": 6642.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_11bit_standard_rx_with_ack",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.15089774131774902,
+              "sim_time_ns": 7312.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_internal_loopback",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.1409626007080078,
+              "sim_time_ns": 6012.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 5.385,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_29bit_extended_tx_and_rx",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.48320984840393066,
+              "sim_time_ns": 21722.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_remote_frames_std_and_ext",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.191880464553833,
+              "sim_time_ns": 9402.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_heavy_bit_stuffing_stress_payloads",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 1.2703375816345215,
+              "sim_time_ns": 61262.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_acceptance_filter_acks_bus_but_filters_buffer",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.24779868125915527,
+              "sim_time_ns": 10752.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_dlc_zero_and_dlc_gt_8_clamp",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.47505903244018555,
+              "sim_time_ns": 22712.001000000004,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 6.804,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_arbitration_lost_and_seamless_rx_takeover",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.1299893856048584,
+              "sim_time_ns": 6222.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_rx_stuff_and_crc_error_active_flag",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.17871785163879395,
+              "sim_time_ns": 8772.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_tec_escalation_active_passive_busoff_and_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 3.5807127952575684,
+              "sim_time_ns": 173262.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_listen_only_mode_receives_without_acking",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.11136746406555176,
+              "sim_time_ns": 5312.000999999989,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_frame_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.11137866973876953,
+              "sim_time_ns": 5084.001000000018,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 9.778,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_30_tx_and_rx_mixed_frames",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 4.0616185665130615,
+              "sim_time_ns": 196092.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_filtered_rx_with_error_recovery",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.9771807193756104,
+              "sim_time_ns": 143132.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "12_axi4_ooo_xbar",
+      "title": "4x4 Full AXI4 Out-of-Order Interleaved Crossbar Interconnect",
+      "tier": "L4",
+      "difficulty_weight": 3.5,
+      "top_module": "axi4_ooo_xbar",
+      "rtl_files": [
+        "axi4_ooo_xbar.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.52,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.883,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.008765935897827148,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_all_4x4_master_slave_pairs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.12075996398925781,
+              "sim_time_ns": 1192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_multibeat_incr_burst",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.02752232551574707,
+              "sim_time_ns": 282.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_unmapped_decerr_write_and_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.013026714324951172,
+              "sim_time_ns": 132.00099999999998,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.303,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_true_4x4_parallel_concurrency",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.02042078971862793,
+              "sim_time_ns": 142.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mandatory_different_id_ooo_read_and_write_overtaking",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.01967930793762207,
+              "sim_time_ns": 202.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_strict_same_id_ordering_across_slaves",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.07636165618896484,
+              "sim_time_ns": 682.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_multimaster_fair_round_robin_contention",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.024548768997192383,
+              "sim_time_ns": 252.00099999999998,
+              "failure_message": ""
+            },
+            {
+              "name": "test_w_channel_strict_aw_order_under_contention",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.025852203369140625,
+              "sim_time_ns": 262.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.795,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_4deep_outstanding_saturation_and_drain",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.044129133224487305,
+              "sim_time_ns": 392.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_heavy_backpressure_axi_stability",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.04259777069091797,
+              "sim_time_ns": 392.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_slverr_and_decerr_isolation",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.011351823806762695,
+              "sim_time_ns": 112.00100000000009,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_traffic_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.02911543846130371,
+              "sim_time_ns": 294.00099999999986,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.829,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_4x4_concurrent_mixed_id_traffic",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.14124298095703125,
+              "sim_time_ns": 1292.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_circular_cross_slave_aw_deadlock_freedom",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.022386550903320312,
+              "sim_time_ns": 222.00099999999998,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "13_ddr_frfcfs_ctrl",
+      "title": "4-Bank Open-Page DDR/SDRAM Out-of-Order FR-FCFS Memory Controller",
+      "tier": "L4",
+      "difficulty_weight": 3.5,
+      "top_module": "ddr_frfcfs_ctrl",
+      "rtl_files": [
+        "ddr_frfcfs_ctrl.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.304,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.717,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_nop_state",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.0030159950256347656,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_write_and_read",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.008189916610717773,
+              "sim_time_ns": 202.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_open_page_row_hit_no_redundant_pre_act",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.00735163688659668,
+              "sim_time_ns": 162.00099999999998,
+              "failure_message": ""
+            },
+            {
+              "name": "test_partial_wstrb_byte_masking",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.011070728302001953,
+              "sim_time_ns": 202.00100000000003,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.773,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_mandatory_frfcfs_row_hit_overtakes_row_miss",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.014220952987670898,
+              "sim_time_ns": 312.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_4bank_interleaved_parallelism",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.008381128311157227,
+              "sim_time_ns": 232.00099999999998,
+              "failure_message": ""
+            },
+            {
+              "name": "test_strict_raw_war_waw_same_address_hazards",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.010474443435668945,
+              "sim_time_ns": 292.0010000000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_row_conflict_pre_act_cas_sequence",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.022114276885986328,
+              "sim_time_ns": 672.0009999999999,
+              "failure_message": ""
+            },
+            {
+              "name": "test_wr_rd_and_rd_wr_bus_turnaround_timing",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.010883569717407227,
+              "sim_time_ns": 292.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.081,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_periodic_auto_refresh_under_continuous_load",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.11425209045410156,
+              "sim_time_ns": 3212.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_queue_saturation_and_heavy_rsp_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.08443999290466309,
+              "sim_time_ns": 2192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_bank_row_thrashing",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.12153458595275879,
+              "sim_time_ns": 3432.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_traffic_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.012876272201538086,
+              "sim_time_ns": 364.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.078,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_multibank_frfcfs_with_hotspots",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.2701234817504883,
+              "sim_time_ns": 7552.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_streaming_high_throughput_mix",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.11157727241516113,
+              "sim_time_ns": 2962.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "14_fp32_fma_unit",
+      "title": "IEEE-754 Exact FP32 Fused Multiply-Add Unit (5 Rounding Modes, Full Subnormals, Flags)",
+      "tier": "L5",
+      "difficulty_weight": 5.0,
+      "top_module": "fp32_fma_unit",
+      "rtl_files": [
+        "fp32_fma_unit.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.307,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.719,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.002266407012939453,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_exact_normal_ops",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.005249500274658203,
+              "sim_time_ns": 152.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_tag_passthrough_and_pipelined_throughput",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.025768518447875977,
+              "sim_time_ns": 742.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_rounding_vs_double_rounding_proof",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.004017353057861328,
+              "sim_time_ns": 142.00099999999986,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.794,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_all_five_rounding_modes_ties_and_directed",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.019820690155029297,
+              "sim_time_ns": 502.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_full_subnormal_inputs_and_outputs",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.018773317337036133,
+              "sim_time_ns": 552.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_catastrophic_cancellation_up_to_48bits",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.01116800308227539,
+              "sim_time_ns": 352.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_overflow_inf_vs_max_finite",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.012923479080200195,
+              "sim_time_ns": 402.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_exact_signed_zero_rules",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.020889759063720703,
+              "sim_time_ns": 652.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.779,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_tininess_after_rounding_subnormal_to_normal_boundary",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.014902591705322266,
+              "sim_time_ns": 352.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_nan_inf_invalid_flag_rules",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.007371425628662109,
+              "sim_time_ns": 252.00099999999998,
+              "failure_message": ""
+            },
+            {
+              "name": "test_extreme_exponent_gap_sticky_and_sub_borrow",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.01328897476196289,
+              "sim_time_ns": 402.0010000000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_out_ready_backpressure_stability",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.042696237564086914,
+              "sim_time_ns": 1282.0009999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_pipeline_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.005174875259399414,
+              "sim_time_ns": 234.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.764,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_1000_adversarial_boundary_combinations",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.47941064834594727,
+              "sim_time_ns": 13442.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_1200_crafted_random_near_cancel_and_subnormal_sweep",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.5250973701477051,
+              "sim_time_ns": 12102.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "15_rs_fec_decoder",
+      "title": "Streaming Reed-Solomon RS(255,239) GF(2^8) Hardware FEC Decoder",
+      "tier": "L5",
+      "difficulty_weight": 5.0,
+      "top_module": "rs_fec_decoder",
+      "rtl_files": [
+        "rs_fec_decoder.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.179,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.675,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.002060413360595703,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_zero_error_passthrough",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.14760804176330566,
+              "sim_time_ns": 5172.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_single_error_boundary_positions",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.6516828536987305,
+              "sim_time_ns": 23562.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_two_byte_error_correction",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.21536755561828613,
+              "sim_time_ns": 7902.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 6.015,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_exact_1_to_8_error_sweep",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 1.7012147903442383,
+              "sim_time_ns": 62712.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_8byte_contiguous_burst_spanning_data_and_parity",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.22159862518310547,
+              "sim_time_ns": 7902.000999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_parity_region_only_8_errors",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.21063923835754395,
+              "sim_time_ns": 7902.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_back_to_back_multi_codeword_streaming",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.7747092247009277,
+              "sim_time_ns": 28662.001000000004,
+              "failure_message": ""
+            },
+            {
+              "name": "test_all_zero_and_all_ff_codewords_with_8_errors",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.4232032299041748,
+              "sim_time_ns": 15732.001000000004,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 4.647,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_uncorrectable_gt8_errors_preserve_raw_bytes",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.8662240505218506,
+              "sim_time_ns": 31392.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_heavy_in_valid_bubbles_and_out_ready_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.3475179672241211,
+              "sim_time_ns": 12972.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_recovery_immediately_after_uncorrectable",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.43764543533325195,
+              "sim_time_ns": 15732.000999999997,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_codeword_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.2350754737854004,
+              "sim_time_ns": 8484.001000000004,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 9.064,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/15_rs_fec_decoder/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_20_correctable_codewords",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 4.304725408554077,
+              "sim_time_ns": 159882.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_mixed_correctable_and_uncorrectable",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 2.117154598236084,
+              "sim_time_ns": 78372.00100000002,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "16_nb_cache_mshr",
+      "title": "Non-Blocking 2-Way Write-Back Cache with 4-Entry MSHR & Victim Write-Buffer",
+      "tier": "L5",
+      "difficulty_weight": 5.0,
+      "top_module": "nb_cache_mshr",
+      "rtl_files": [
+        "nb_cache_mshr.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.294,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.758,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_outputs",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.003186941146850586,
+              "sim_time_ns": 10.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_cold_read_miss_then_hit",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.010718584060668945,
+              "sim_time_ns": 232.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_write_allocate_and_partial_strobe_hit",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.00852656364440918,
+              "sim_time_ns": 212.00099999999998,
+              "failure_message": ""
+            },
+            {
+              "name": "test_dirty_eviction_writeback_to_axi4",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.027241945266723633,
+              "sim_time_ns": 702.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.828,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_mandatory_hit_under_miss",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.018170595169067383,
+              "sim_time_ns": 362.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mandatory_miss_under_miss_and_ooo_axi_returns",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.012842416763305664,
+              "sim_time_ns": 322.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mshr_secondary_miss_coalescing_and_merged_store_to_load",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.015578508377075195,
+              "sim_time_ns": 432.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_victim_write_buffer_coherency_no_stale_ram_read",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.03568148612976074,
+              "sim_time_ns": 832.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_same_set_three_way_conflict_integrity",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.022549152374267578,
+              "sim_time_ns": 542.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.746,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_mshr_full_and_merge_saturation_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.028002023696899414,
+              "sim_time_ns": 562.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_beat_interleaved_axi_r_and_heavy_backpressure",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.024045228958129883,
+              "sim_time_ns": 542.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_partial_strobe_coalesced_writes_and_dirty_eviction",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.033382415771484375,
+              "sim_time_ns": 902.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_refill_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.013589620590209961,
+              "sim_time_ns": 344.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 3.179,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_multiset_ooo_cache_scoreboard",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.31592249870300293,
+              "sim_time_ns": 6542.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_reverse_ooo_refill_eviction_sweep",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.23729419708251953,
+              "sim_time_ns": 5182.001,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "17_ooo_tomasulo_core",
+      "title": "Out-of-Order Tomasulo Execution Engine (ROB, RAT Rollback, CDB, Store-to-Load Forwarding)",
+      "tier": "L5",
+      "difficulty_weight": 5.0,
+      "top_module": "ooo_tomasulo_core",
+      "rtl_files": [
+        "ooo_tomasulo_core.sv"
+      ],
+      "compiled": true,
+      "compile_duration_sec": 5.395,
+      "compile_log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/compile.log",
+      "compile_error_summary": "",
+      "score": 100.0,
+      "strict_score": 100.0,
+      "full_pass": true,
+      "tb_results": [
+        {
+          "tb_name": "tb1_smoke",
+          "module": "testcase.tb1_smoke",
+          "weight": 0.15,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.674,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/sim_tb1_smoke.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/results_tb1_smoke.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_reset_and_r0_hardwired_zero",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.01034235954284668,
+              "sim_time_ns": 192.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_alu_mul_divu_arithmetic",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.011069774627685547,
+              "sim_time_ns": 322.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_basic_load_and_non_speculative_store",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.009194612503051758,
+              "sim_time_ns": 252.0010000000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_correctly_predicted_branch",
+              "classname": "testcase.tb1_smoke",
+              "passed": true,
+              "time_sec": 0.006707668304443359,
+              "sim_time_ns": 202.00099999999998,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb2_protocol",
+          "module": "testcase.tb2_protocol",
+          "weight": 0.35,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 5,
+          "executed_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.737,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/sim_tb2_protocol.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/results_tb2_protocol.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_mandatory_ooo_cdb_execution_and_inorder_commit",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.01278066635131836,
+              "sim_time_ns": 272.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_war_and_waw_register_renaming",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.009666204452514648,
+              "sim_time_ns": 282.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_branch_mispredict_squash_and_chained_prebranch_rat_rollback",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.011043071746826172,
+              "sim_time_ns": 292.0010000000001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_store_to_load_forwarding_youngest_and_partial_strobe",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.01395559310913086,
+              "sim_time_ns": 382.00099999999986,
+              "failure_message": ""
+            },
+            {
+              "name": "test_memory_disambiguation_behind_unresolved_store_address",
+              "classname": "testcase.tb2_protocol",
+              "passed": true,
+              "time_sec": 0.009947776794433594,
+              "sim_time_ns": 292.0010000000002,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb3_corner_error",
+          "module": "testcase.tb3_corner_error",
+          "weight": 0.3,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 4,
+          "executed_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.823,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/sim_tb3_corner_error.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/results_tb3_corner_error.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_same_cycle_cdb_broadcast_and_dispatch_wakeup",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.01823711395263672,
+              "sim_time_ns": 362.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_rob_full_saturation_and_slow_15cycle_memory",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.036200523376464844,
+              "sim_time_ns": 932.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_divu_by_zero_and_speculative_load_squash",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.017244815826416016,
+              "sim_time_ns": 472.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_mid_execution_async_reset_recovery",
+              "classname": "testcase.tb3_corner_error",
+              "passed": true,
+              "time_sec": 0.0109100341796875,
+              "sim_time_ns": 324.001,
+              "failure_message": ""
+            }
+          ]
+        },
+        {
+          "tb_name": "tb4_stress_rand",
+          "module": "testcase.tb4_stress_rand",
+          "weight": 0.2,
+          "compiled": true,
+          "status": "pass",
+          "expected_tests": 2,
+          "executed_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "granular_score": 1.0,
+          "strict_score": 1.0,
+          "duration_sec": 2.868,
+          "log_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/sim_tb4_stress_rand.log",
+          "results_xml_path": "/data/rtl_coding_benchmark/runs/ref_golden/logs/17_ooo_tomasulo_core/results_tb4_stress_rand.xml",
+          "error_summary": "",
+          "testcases": [
+            {
+              "name": "test_random_140_uop_hazards_and_forwarding",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.10740518569946289,
+              "sim_time_ns": 2332.001,
+              "failure_message": ""
+            },
+            {
+              "name": "test_random_speculative_branch_mispredict_blocks",
+              "classname": "testcase.tb4_stress_rand",
+              "passed": true,
+              "time_sec": 0.0646979808807373,
+              "sim_time_ns": 1572.0009999999997,
+              "failure_message": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

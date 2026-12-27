@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_3mhz_address_wrap_0xff_to_0x00" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb3_corner_error.py" lineno="9" time="0.425142765045166" sim_time_ns="65821.406" ratio_time="154821.88904945218" />
+    <testcase name="test_3mhz_async_phase_offset_sweep" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb3_corner_error.py" lineno="20" time="2.6101813316345215" sim_time_ns="405434.381" ratio_time="155328.05176646978" />
+    <testcase name="test_wrong_id_preserves_reg_ptr" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb3_corner_error.py" lineno="35" time="0.2767305374145508" sim_time_ns="44738.15700000001" ratio_time="161666.8598195973" />
+    <testcase name="test_async_reset_mid_transaction_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb3_corner_error.py" lineno="52" time="0.394284725189209" sim_time_ns="61014.76000000001" ratio_time="154747.9679075072" />
+  </testsuite>
+</testsuites>

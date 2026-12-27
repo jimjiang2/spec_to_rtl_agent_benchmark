@@ -1,0 +1,32 @@
+id: 01_uart_ctrl
+title: Industrial UART Controller (Fractional 16x Baud, Majority-Vote Noise Filter, RTS/CTS, Break, Timeout)
+tier: L2
+difficulty_weight: 1.0
+top_module: uart_ctrl
+category: serial_peripheral
+description: Hardened APB4 UART controller with 16-entry TX/RX FIFOs, fractional 16x oversampling baud generator, 3-sample majority-vote glitch rejection + NOISE_ERR, 5/6/7/8-bit width, even/odd/mark/space parity, hardware RTS/CTS flow control, break generation/detection, and RX idle timeout interrupt.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset values & RTS/TXD idle levels, CSR R/W & pstrb, loopback 8N1, external 8N1 TX/RX
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Fractional baud rates (non-integer bit periods 18/21/27/37 cycles/bit), 5/6/7/8-bit data widths, Even/Odd/Mark/Space parity + 1/2 stop bits, hardware RTS/CTS flow control throttling, RX idle timeout & watermark IRQs
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: 1-tick mid-bit noise glitch rejected by 3-sample majority vote + NOISE_ERR flag, line break generation & detection (no bogus byte pushed), framing/parity/overrun sticky W1C race, FIFO clear & full/empty guards, mid-frame async reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Constrained-random full-duplex transfers across fractional baud rates, 5-8b widths, parity modes, CTS toggling, and mid-bit noise injection vs golden scoreboard

@@ -1,0 +1,32 @@
+id: 04_axi4_apb4_bridge
+title: Full AXI4 Burst to 4-Slave APB4 Protocol Bridge (FIXED/INCR/WRAP, ID, DECERR, Timeout)
+tier: L2
+difficulty_weight: 1.0
+top_module: axi4_apb4_bridge
+category: bus_bridge
+description: Full AMBA AXI4 Slave (awid/arid, awlen/arlen, awsize/arsize, FIXED/INCR/WRAP bursts, wlast/rlast) to 4-Slave APB4 Master Bridge with address decoding, unmapped DECERR, cross-slave bursts, independent AW/W buffering, fair R/W arbitration, sticky BRESP aggregation, and per-beat APB hang timeout recovery.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset pin levels, single-beat W/R across all 4 APB4 slaves, ID/PSTRB/PPROT propagation, basic 4-beat INCR burst
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: FIXED/INCR/WRAP burst address wrapping, narrow/unaligned size bursts, cross-slave boundary INCR burst, AW-first/W-first/simultaneous arrival + fair R/W arbitration, strict APB4 protocol monitor
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: Unmapped address DECERR (no PSEL, drains W through WLAST), sticky BRESP (OKAY < SLVERR < DECERR) & per-beat RRESP, PREADY/BREADY/RREADY backpressure, per-beat APB timeout & recovery, mid-burst async reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Randomized interleaved FIXED/INCR/WRAP bursts across 4 APB4 slaves + unmapped regions with random wait-states, backpressure, PSLVERR injection, and golden memory scoreboard

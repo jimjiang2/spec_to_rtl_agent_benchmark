@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_periodic_auto_refresh_under_continuous_load" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb3_corner_error.py" lineno="8" time="0.11425209045410156" sim_time_ns="3212.001" ratio_time="28113.279916662494" />
+    <testcase name="test_queue_saturation_and_heavy_rsp_backpressure" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb3_corner_error.py" lineno="28" time="0.08443999290466309" sim_time_ns="2192.001" ratio_time="25959.275037775966" />
+    <testcase name="test_single_bank_row_thrashing" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb3_corner_error.py" lineno="52" time="0.12153458595275879" sim_time_ns="3432.001" ratio_time="28238.883385294448" />
+    <testcase name="test_mid_traffic_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb3_corner_error.py" lineno="68" time="0.012876272201538086" sim_time_ns="364.0010000000002" ratio_time="28269.12900742498" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb3_corner_error.xml
+MODULE=testcase.tb3_corner_error TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/14_fp32_fma_unit/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:31 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_tininess_after_rounding_subnormal_to_normal_boundary
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_nan_inf_invalid_flag_rules
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_extreme_exponent_gap_sticky_and_sub_borrow
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_out_ready_backpressure_stability
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_pipeline_async_reset_recovery
+     0.00ns INFO     cocotb.regression                  running test_tininess_after_rounding_subnormal_to_normal_boundary (1/5)
+                                                          CRITICAL IEEE-754-2008 / RISC-V RULE: subnormal rounding UP to 0x0080_0000 MUST have UF=0, NX=1!
+   352.00ns INFO     cocotb.regression                  test_tininess_after_rounding_subnormal_to_normal_boundary passed
+   352.00ns INFO     cocotb.regression                  running test_nan_inf_invalid_flag_rules (2/5)
+                                                          Verify sNaN vs qNaN, 0*Inf+qNaN MUST set NV=1, Inf-Inf sets NV=1, same-sign Inf exact.
+   604.00ns INFO     cocotb.regression                  test_nan_inf_invalid_flag_rules passed
+   604.00ns INFO     cocotb.regression                  running test_extreme_exponent_gap_sticky_and_sub_borrow (3/5)
+                                                          Huge exponent delta (>100) with both add and sub across all 5 rounding modes (sticky & sub-borrow).
+  1006.00ns INFO     cocotb.regression                  test_extreme_exponent_gap_sticky_and_sub_borrow passed
+  1006.00ns INFO     cocotb.regression                  running test_out_ready_backpressure_stability (4/5)
+                                                          Heavy irregular out_ready stalls while streaming 48 vectors; verify zero drop/dup/instability.
+  2288.00ns INFO     cocotb.regression                  test_out_ready_backpressure_stability passed
+  2288.00ns INFO     cocotb.regression                  running test_mid_pipeline_async_reset_recovery (5/5)
+                                                          Assert async reset while pipeline is full, then verify clean subsequent results.
+  2522.01ns INFO     cocotb.regression                  test_mid_pipeline_async_reset_recovery passed
+  2522.01ns INFO     cocotb.regression                  *********************************************************************************************************************************************
+                                                        ** TEST                                                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************************************
+                                                        ** testcase.tb3_corner_error.test_tininess_after_rounding_subnormal_to_normal_boundary   PASS         352.00           0.01      23620.12  **
+                                                        ** testcase.tb3_corner_error.test_nan_inf_invalid_flag_rules                             PASS         252.00           0.01      34186.20  **
+                                                        ** testcase.tb3_corner_error.test_extreme_exponent_gap_sticky_and_sub_borrow             PASS         402.00           0.01      30250.72  **
+                                                        ** testcase.tb3_corner_error.test_out_ready_backpressure_stability                       PASS        1282.00           0.04      30026.09  **
+                                                        ** testcase.tb3_corner_error.test_mid_pipeline_async_reset_recovery                      PASS         234.00           0.01      45218.67  **
+                                                        *********************************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                                      2522.01           0.10      26056.12  **
+                                                        *********************************************************************************************************************************************
+                                                        
+$finish at simulation time              2522005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2522005 ps
+CPU Time:      0.600 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:31:58 2026

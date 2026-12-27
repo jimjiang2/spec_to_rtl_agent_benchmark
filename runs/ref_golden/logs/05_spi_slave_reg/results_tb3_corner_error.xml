@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_address_wrap_around" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb3_corner_error.py" lineno="9" time="0.11727786064147949" sim_time_ns="19660.001" ratio_time="167636.08146042988" />
+    <testcase name="test_unlimited_length_burst_gt_depth" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb3_corner_error.py" lineno="21" time="1.1609055995941162" sim_time_ns="199900.00100000002" ratio_time="172193.15771229842" />
+    <testcase name="test_early_cs_n_abort_no_corruption" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb3_corner_error.py" lineno="41" time="0.03115105628967285" sim_time_ns="5600.000999999989" ratio_time="179769.2170668541" />
+    <testcase name="test_async_reset_clears_regs_and_recovers" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb3_corner_error.py" lineno="56" time="0.05022859573364258" sim_time_ns="8780.00099999999" ratio_time="174800.8454498607" />
+  </testsuite>
+</testsuites>

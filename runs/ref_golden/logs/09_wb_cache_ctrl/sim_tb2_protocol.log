@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/09_wb_cache_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:30 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_exact_2way_lru_eviction
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_dirty_eviction_writeback_before_refill
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_flush_all_writes_back_all_dirty_and_keeps_valid
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_invalidate_line_discards_without_wb
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_coherent_nc_access_hitting_cached_lines
+     0.00ns INFO     cocotb.regression                  running test_exact_2way_lru_eviction (1/5)
+                                                          3 lines mapping to set 0 (0x000, 0x100, 0x200): touching Way 0 makes Way 1 the LRU victim.
+   452.00ns INFO     cocotb.regression                  test_exact_2way_lru_eviction passed
+   452.00ns INFO     cocotb.regression                  running test_dirty_eviction_writeback_before_refill (2/5)
+                                                          Modify Way 0 & Way 1 in set 3, evict dirty LRU via 3rd line, verify AXI memory receives dirty line.
+   824.00ns INFO     cocotb.regression                  test_dirty_eviction_writeback_before_refill passed
+   824.00ns INFO     cocotb.regression                  running test_flush_all_writes_back_all_dirty_and_keeps_valid (3/5)
+                                                          Dirty 5 lines across different sets, issue FLUSH_ALL, verify backing memory updated & lines still hit cleanly.
+  2446.00ns INFO     cocotb.regression                  test_flush_all_writes_back_all_dirty_and_keeps_valid passed
+  2446.00ns INFO     cocotb.regression                  running test_invalidate_line_discards_without_wb (4/5)
+                                                          INVALIDATE_LINE drops a dirty line WITHOUT writing back, so next read refills original backing memory.
+  2738.00ns INFO     cocotb.regression                  test_invalidate_line_discards_without_wb passed
+  2738.00ns INFO     cocotb.regression                  running test_coherent_nc_access_hitting_cached_lines (5/5)
+                                                          NC read hitting dirty line writes back first so it sees latest data; NC write hitting clean line invalidates it.
+  3220.01ns INFO     cocotb.regression                  test_coherent_nc_access_hitting_cached_lines passed
+  3220.01ns INFO     cocotb.regression                  ************************************************************************************************************************************
+                                                        ** TEST                                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_exact_2way_lru_eviction                           PASS         452.00           0.04      11299.03  **
+                                                        ** testcase.tb2_protocol.test_dirty_eviction_writeback_before_refill            PASS         372.00           0.03      14628.73  **
+                                                        ** testcase.tb2_protocol.test_flush_all_writes_back_all_dirty_and_keeps_valid   PASS        1622.00           0.10      16806.49  **
+                                                        ** testcase.tb2_protocol.test_invalidate_line_discards_without_wb               PASS         292.00           0.02      17076.70  **
+                                                        ** testcase.tb2_protocol.test_coherent_nc_access_hitting_cached_lines           PASS         482.00           0.03      16830.33  **
+                                                        ************************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                             3220.01           0.22      14376.58  **
+                                                        ************************************************************************************************************************************
+                                                        
+$finish at simulation time              3220005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 3220005 ps
+CPU Time:      0.720 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:30:10 2026

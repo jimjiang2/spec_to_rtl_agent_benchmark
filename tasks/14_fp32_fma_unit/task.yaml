@@ -1,0 +1,32 @@
+id: 14_fp32_fma_unit
+title: IEEE-754 Exact FP32 Fused Multiply-Add Unit (5 Rounding Modes, Full Subnormals, Flags)
+tier: L5
+difficulty_weight: 5.0
+top_module: fp32_fma_unit
+category: floating_point
+description: Exact IEEE-754-2008 single-precision Fused Multiply-Add unit computing rnd(A*B+C) with a single rounding step, all 5 rounding modes (RNE/RTZ/RDN/RUP/RMM), full subnormal support, catastrophic cancellation, tininess-after-rounding UF flag, exact signed-zero/Inf/sNaN/qNaN handling, and pipelined ready/valid flow control.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, basic exact normal FP32 FMA ops, tag passthrough & pipelined throughput, single-rounding vs double-rounding proof vectors
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: All 5 rounding modes (RNE/RTZ/RDN/RUP/RMM) on ties and directed bounds, full subnormal inputs & outputs, 48-bit catastrophic cancellation, exact overflow to Inf vs MAX_FINITE, exact signed-zero rules
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: Tininess-after-rounding subnormal-to-normal boundary (0x007FFFFF->0x00800000), sNaN/qNaN/0*Inf+qNaN/Inf-Inf NV flag rules, extreme exponent delta sticky-bit & sub-borrow traps, out_ready backpressure stability, mid-pipeline async reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 2000+ adversarial TestFloat-style boundary + random FP32 FMA vectors across all 5 rounding modes verified bit-exact against arbitrary-precision Python Fraction IEEE-754 oracle

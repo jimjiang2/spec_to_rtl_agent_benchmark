@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_qspi_transactions" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb4_stress_rand.py" lineno="17" time="2.5347743034362793" sim_time_ns="87102.001" ratio_time="34362.82310496826" />
+    <testcase name="test_random_long_streaming_bursts" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb4_stress_rand.py" lineno="72" time="1.3417978286743164" sim_time_ns="47292.001000000004" ratio_time="35245.250804082796" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,32 @@
+id: 02_spi_master
+title: Industrial Quad-SPI (QSPI) Master Controller (1/2/4-bit, 4-Phase, Live Clock-Gating)
+tier: L2
+difficulty_weight: 1.0
+top_module: spi_master
+category: serial_peripheral
+description: Structured 4-phase (CMD/ADDR/DUMMY/DATA) Single/Dual/Quad-SPI Master supporting all 4 CPOL/CPHA modes, 4 chip selects, configurable CS setup/hold, 16-byte TX/RX FIFOs, ABORT, and live SCLK clock-gating backpressure on TX-empty / RX-full for unlimited-length zero-overrun bursts.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs/CSR defaults, CSR R/W, 1-bit full-duplex Mode 0 transfer, basic 4-phase QSPI write & read
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: All 4 CPOL/CPHA modes, Dual-SPI (2-bit) & Quad-SPI (4-bit) mixed-width phases, DUMMY Hi-Z verification, 4 CS lines + CS setup/hold, LSB-first ordering
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: 48-byte QSPI write & read with live SCLK clock-gating stall/resume (TX-empty & RX-full), CLK_DIV=0 max speed, mid-transfer ABORT, W1C IRQ + FIFO clear, mid-transfer async reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Randomized multi-mode 1/2/4-bit QSPI flash transactions with variable CMD/ADDR/DUMMY/DATA lengths and live FIFO streaming against QSPI Flash BFM scoreboard

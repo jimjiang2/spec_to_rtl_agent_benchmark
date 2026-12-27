@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_4slave_bursts_scoreboard" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb4_stress_rand.py" lineno="17" time="0.48538780212402344" sim_time_ns="12102.001" ratio_time="24932.643439003783" />
+    <testcase name="test_random_long_wrap16_and_incr16_bursts" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb4_stress_rand.py" lineno="111" time="0.3733689785003662" sim_time_ns="8952.001" ratio_time="23976.284896392965" />
+  </testsuite>
+</testsuites>

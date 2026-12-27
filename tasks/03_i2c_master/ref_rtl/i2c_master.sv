@@ -1,0 +1,1024 @@
+`timescale 1ns/1ps
+
+module i2c_master (
+    input  logic        clk,
+    input  logic        rst_n,
+    input  logic        psel,
+    input  logic        penable,
+    input  logic        pwrite,
+    input  logic [7:0]  paddr,
+    input  logic [31:0] pwdata,
+    input  logic [3:0]  pstrb,
+    input  logic [2:0]  pprot,
+    output logic        pready,
+    output logic [31:0] prdata,
+    output logic        pslverr,
+    input  logic        scl_i,
+    output logic        scl_oen,
+    input  logic        sda_i,
+    output logic        sda_oen,
+    output logic        irq
+);
+
+    wire _unused_pprot = &{1'b0, pprot};
+
+    assign pready  = 1'b1;
+    assign pslverr = 1'b0;
+
+    wire apb_write = psel && penable && pwrite;
+    wire apb_read  = psel && penable && !pwrite;
+
+    // -------------------------------------------------------------------------
+    // SMBus PEC CRC-8 (Polynomial 0x07: x^8 + x^2 + x + 1, MSB-first)
+    // -------------------------------------------------------------------------
+    function automatic logic [7:0] crc8_update(input logic [7:0] crc_in, input logic [7:0] d);
+        logic [7:0] c;
+        c = crc_in ^ d;
+        for (int i = 0; i < 8; i++) begin
+            if (c[7]) c = {c[6:0], 1'b0} ^ 8'h07;
+            else      c = {c[6:0], 1'b0};
+        end
+        crc8_update = c;
+    endfunction
+
+    // -------------------------------------------------------------------------
+    // CSR Registers
+    // -------------------------------------------------------------------------
+    logic        ctrl_enable;
+    logic [15:0] reg_prescale;
+    logic [15:0] reg_stretch_to;
+    logic [9:0]  cmd_slave_addr;
+    logic        cmd_addr_10bit;
+    logic        cmd_rw;
+    logic        cmd_gen_stop;
+    logic        cmd_pec_en;
+    logic [3:0]  cmd_len;
+    logic [5:0]  reg_int_en;
+
+    logic        stat_done;
+    logic        stat_nack;
+    logic        stat_arb_lost;
+    logic        stat_timeout;
+    logic        stat_pec_err;
+    logic        stat_clear_fail;
+
+    wire tx_fifo_clr   = apb_write && (paddr == 8'h00) && pstrb[0] && pwdata[1];
+    wire rx_fifo_clr   = apb_write && (paddr == 8'h00) && pstrb[0] && pwdata[2];
+    wire cmd_bus_clear = apb_write && (paddr == 8'h00) && pstrb[0] && pwdata[3];
+    wire cmd_start_wr  = apb_write && (paddr == 8'h0C) && pstrb[3] && pwdata[31];
+
+    // -------------------------------------------------------------------------
+    // 8-entry TX and RX FIFOs
+    // -------------------------------------------------------------------------
+    logic [7:0] tx_fifo [0:7];
+    logic [2:0] tx_wr_ptr, tx_rd_ptr;
+    logic [3:0] tx_count;
+
+    logic [7:0] rx_fifo [0:7];
+    logic [2:0] rx_wr_ptr, rx_rd_ptr;
+    logic [3:0] rx_count;
+
+    wire tx_full  = (tx_count == 4'd8);
+    wire tx_empty = (tx_count == 4'd0);
+    wire rx_full  = (rx_count == 4'd8);
+    wire rx_empty = (rx_count == 4'd0);
+
+    // -------------------------------------------------------------------------
+    // High-level Transaction FSM + 4-Phase Bit Engine + PEC + Bus Snoop/Clear
+    // -------------------------------------------------------------------------
+    typedef enum logic [4:0] {
+        M_IDLE          = 5'd0,
+        M_WAIT_FREE     = 5'd1,
+        M_START         = 5'd2,
+        M_ADDR1_TX      = 5'd3,
+        M_ADDR1_ACK     = 5'd4,
+        M_ADDR2_TX      = 5'd5,
+        M_ADDR2_ACK     = 5'd6,
+        M_R10_SR        = 5'd7,
+        M_R10_ADDR_TX   = 5'd8,
+        M_R10_ADDR_ACK  = 5'd9,
+        M_DATA_TX       = 5'd10,
+        M_DATA_TX_ACK   = 5'd11,
+        M_PEC_TX        = 5'd12,
+        M_PEC_TX_ACK    = 5'd13,
+        M_DATA_RX       = 5'd14,
+        M_DATA_RX_ACK   = 5'd15,
+        M_PEC_RX        = 5'd16,
+        M_PEC_RX_ACK    = 5'd17,
+        M_STOP          = 5'd18,
+        M_NACK_STOP     = 5'd19,
+        M_BUS_CLEAR     = 5'd20
+    } mstate_t;
+
+    mstate_t     mstate;
+    logic [1:0]  qphase;
+    logic [15:0] div_cnt;
+    logic [15:0] stretch_cnt;
+    logic [2:0]  bit_idx;
+    logic [7:0]  shift_reg;
+    logic [3:0]  bytes_rem;
+    logic        bus_hold;
+    logic        is_rep_start;
+    logic [7:0]  pec_crc;
+    logic [3:0]  clear_cnt;
+
+    // External multi-master bus-busy snooping
+    logic        scl_i_d, sda_i_d;
+    logic        ext_bus_busy;
+
+    // Latched command fields on START
+    logic [9:0]  lat_addr;
+    logic        lat_10bit;
+    logic        lat_rw;
+    logic        lat_gen_stop;
+    logic        lat_pec_en;
+    logic [15:0] lat_prescale;
+
+    // Pad outputs
+    logic        scl_oen_r;
+    logic        sda_oen_r;
+    assign scl_oen = scl_oen_r;
+    assign sda_oen = sda_oen_r;
+
+    wire busy     = (mstate != M_IDLE);
+    wire bus_busy = busy || bus_hold || ext_bus_busy;
+
+    wire snoop_en      = (mstate == M_IDLE || mstate == M_WAIT_FREE) && !bus_hold;
+    wire ext_start_det = snoop_en && scl_i && scl_i_d && !sda_i && sda_i_d;
+    wire ext_stop_det  = snoop_en && scl_i && scl_i_d &&  sda_i && !sda_i_d;
+
+    // Pulses generated by FSM
+    logic tx_fifo_pop;
+    logic rx_fifo_push;
+    logic [7:0] rx_push_byte;
+    logic set_done_pulse;
+    logic set_nack_pulse;
+    logic set_arb_pulse;
+    logic set_to_pulse;
+    logic set_pec_err_pulse;
+    logic set_clear_fail_pulse;
+
+    wire tx_fifo_push_req = apb_write && (paddr == 8'h10) && pstrb[0] && !tx_fifo_clr;
+    wire tx_fifo_push     = tx_fifo_push_req && (!tx_full || tx_fifo_pop);
+    wire rx_fifo_pop_req  = apb_read && (paddr == 8'h14) && !rx_fifo_clr;
+    wire rx_fifo_pop      = rx_fifo_pop_req && !rx_empty;
+
+    wire [5:0] int_stat_vec = {stat_clear_fail, stat_pec_err, stat_timeout, stat_arb_lost, stat_nack, stat_done};
+    assign irq = |(int_stat_vec & reg_int_en);
+
+    // Helper: does current state+phase expect SCL high (clock stretching / arbitration)?
+    logic expect_scl_high;
+    logic check_arb_now;
+
+    always_comb begin
+        expect_scl_high = 1'b0;
+        check_arb_now   = 1'b0;
+        case (mstate)
+            M_START: begin
+                if (is_rep_start && qphase == 2'd1) begin
+                    expect_scl_high = 1'b1;
+                    check_arb_now   = 1'b1;
+                end else if (!is_rep_start && qphase == 2'd0) begin
+                    expect_scl_high = 1'b1;
+                end
+            end
+            M_R10_SR: begin
+                if (qphase == 2'd1) begin
+                    expect_scl_high = 1'b1;
+                    check_arb_now   = 1'b1;
+                end
+            end
+            M_ADDR1_TX, M_ADDR2_TX, M_R10_ADDR_TX, M_DATA_TX, M_PEC_TX: begin
+                if (qphase == 2'd1) expect_scl_high = 1'b1;
+                if (qphase == 2'd2) begin
+                    expect_scl_high = 1'b1;
+                    check_arb_now   = shift_reg[7];
+                end
+            end
+            M_ADDR1_ACK, M_ADDR2_ACK, M_R10_ADDR_ACK, M_DATA_TX_ACK, M_PEC_TX_ACK,
+            M_DATA_RX, M_DATA_RX_ACK, M_PEC_RX, M_PEC_RX_ACK, M_BUS_CLEAR: begin
+                if (qphase == 2'd1 || qphase == 2'd2) expect_scl_high = 1'b1;
+            end
+            M_STOP, M_NACK_STOP: begin
+                if (qphase == 2'd1) expect_scl_high = 1'b1;
+            end
+            default: ;
+        endcase
+    end
+
+    wire scl_stretched       = expect_scl_high && (scl_oen_r == 1'b1) && (scl_i == 1'b0);
+    wire stretch_timeout_hit = scl_stretched && (reg_stretch_to != 16'd0) && (stretch_cnt >= reg_stretch_to);
+    wire arb_lost_hit        = check_arb_now && (scl_oen_r == 1'b1) && (scl_i == 1'b1) && (sda_oen_r == 1'b1) && (sda_i == 1'b0);
+    wire phase_tick          = !scl_stretched && (div_cnt == 16'd0);
+
+    // Combinational next-cycle FIFO & event strobes
+    always_comb begin
+        tx_fifo_pop          = 1'b0;
+        rx_fifo_push         = 1'b0;
+        rx_push_byte         = {shift_reg[6:0], sda_i};
+        set_done_pulse       = 1'b0;
+        set_nack_pulse       = 1'b0;
+        set_arb_pulse        = 1'b0;
+        set_to_pulse         = 1'b0;
+        set_pec_err_pulse    = 1'b0;
+        set_clear_fail_pulse = 1'b0;
+
+        if (ctrl_enable && busy && (mstate != M_WAIT_FREE)) begin
+            if (stretch_timeout_hit) begin
+                set_to_pulse = 1'b1;
+            end else if (arb_lost_hit) begin
+                set_arb_pulse = 1'b1;
+            end else if (phase_tick) begin
+                case (mstate)
+                    M_ADDR1_ACK: begin
+                        if (qphase == 2'd3 && !shift_reg[0]) begin
+                            if (!lat_10bit && !lat_rw && bytes_rem != 4'd0) begin
+                                tx_fifo_pop = !tx_empty;
+                            end else if (!lat_10bit && bytes_rem == 4'd0 && !lat_pec_en && !lat_gen_stop) begin
+                                set_done_pulse = 1'b1;
+                            end
+                        end
+                    end
+                    M_ADDR2_ACK: begin
+                        if (qphase == 2'd3 && !shift_reg[0]) begin
+                            if (!lat_rw && bytes_rem != 4'd0) begin
+                                tx_fifo_pop = !tx_empty;
+                            end else if (!lat_rw && bytes_rem == 4'd0 && !lat_pec_en && !lat_gen_stop) begin
+                                set_done_pulse = 1'b1;
+                            end
+                        end
+                    end
+                    M_R10_ADDR_ACK: begin
+                        if (qphase == 2'd3 && !shift_reg[0]) begin
+                            if (bytes_rem == 4'd0 && !lat_pec_en && !lat_gen_stop) begin
+                                set_done_pulse = 1'b1;
+                            end
+                        end
+                    end
+                    M_DATA_TX_ACK: begin
+                        if (qphase == 2'd3 && !shift_reg[0]) begin
+                            if (bytes_rem > 4'd1) begin
+                                tx_fifo_pop = !tx_empty;
+                            end else if (!lat_pec_en && !lat_gen_stop) begin
+                                set_done_pulse = 1'b1;
+                            end
+                        end
+                    end
+                    M_PEC_TX_ACK: begin
+                        if (qphase == 2'd3 && !shift_reg[0] && !lat_gen_stop) begin
+                            set_done_pulse = 1'b1;
+                        end
+                    end
+                    M_DATA_RX: begin
+                        if (qphase == 2'd2 && bit_idx == 3'd0) begin
+                            rx_fifo_push = !rx_full || rx_fifo_pop;
+                            rx_push_byte = {shift_reg[6:0], sda_i};
+                        end
+                    end
+                    M_DATA_RX_ACK: begin
+                        if (qphase == 2'd3 && bytes_rem == 4'd1 && !lat_pec_en && !lat_gen_stop) begin
+                            set_done_pulse = 1'b1;
+                        end
+                    end
+                    M_PEC_RX: begin
+                        if (qphase == 2'd2 && bit_idx == 3'd0) begin
+                            if ({shift_reg[6:0], sda_i} != pec_crc) begin
+                                set_pec_err_pulse = 1'b1;
+                            end
+                        end
+                    end
+                    M_PEC_RX_ACK: begin
+                        if (qphase == 2'd3 && !lat_gen_stop) begin
+                            set_done_pulse = 1'b1;
+                        end
+                    end
+                    M_STOP: begin
+                        if (qphase == 2'd3) set_done_pulse = 1'b1;
+                    end
+                    M_NACK_STOP: begin
+                        if (qphase == 2'd3) set_nack_pulse = 1'b1;
+                    end
+                    M_BUS_CLEAR: begin
+                        if (qphase == 2'd3 && clear_cnt == 4'd1) begin
+                            set_clear_fail_pulse = 1'b1;
+                        end
+                    end
+                    default: ;
+                endcase
+            end
+        end
+    end
+
+    // -------------------------------------------------------------------------
+    // CSR & Interrupt Sequential Logic
+    // -------------------------------------------------------------------------
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ctrl_enable     <= 1'b0;
+            reg_prescale    <= 16'd3;
+            reg_stretch_to  <= 16'h0400;
+            cmd_slave_addr  <= 10'd0;
+            cmd_addr_10bit  <= 1'b0;
+            cmd_rw          <= 1'b0;
+            cmd_gen_stop    <= 1'b0;
+            cmd_pec_en      <= 1'b0;
+            cmd_len         <= 4'd0;
+            reg_int_en      <= 6'd0;
+            stat_done       <= 1'b0;
+            stat_nack       <= 1'b0;
+            stat_arb_lost   <= 1'b0;
+            stat_timeout    <= 1'b0;
+            stat_pec_err    <= 1'b0;
+            stat_clear_fail <= 1'b0;
+        end else begin
+            if (apb_write) begin
+                case (paddr)
+                    8'h00: if (pstrb[0]) ctrl_enable <= pwdata[0];
+                    8'h04: begin
+                        if (pstrb[0]) reg_prescale[7:0]  <= pwdata[7:0];
+                        if (pstrb[1]) reg_prescale[15:8] <= pwdata[15:8];
+                    end
+                    8'h08: begin
+                        if (pstrb[0]) reg_stretch_to[7:0]  <= pwdata[7:0];
+                        if (pstrb[1]) reg_stretch_to[15:8] <= pwdata[15:8];
+                    end
+                    8'h0C: begin
+                        if (pstrb[0]) cmd_slave_addr[7:0] <= pwdata[7:0];
+                        if (pstrb[1]) begin
+                            cmd_slave_addr[9:8] <= pwdata[9:8];
+                            cmd_addr_10bit      <= pwdata[10];
+                            cmd_rw              <= pwdata[11];
+                            cmd_gen_stop        <= pwdata[12];
+                            cmd_pec_en          <= pwdata[13];
+                        end
+                        if (pstrb[2]) cmd_len <= (pwdata[19:16] > 4'd8) ? 4'd8 : pwdata[19:16];
+                    end
+                    8'h20: if (pstrb[0]) reg_int_en <= pwdata[5:0];
+                    8'h24: begin
+                        if (pstrb[0]) begin
+                            if (pwdata[0]) stat_done       <= 1'b0;
+                            if (pwdata[1]) stat_nack       <= 1'b0;
+                            if (pwdata[2]) stat_arb_lost   <= 1'b0;
+                            if (pwdata[3]) stat_timeout    <= 1'b0;
+                            if (pwdata[4]) stat_pec_err    <= 1'b0;
+                            if (pwdata[5]) stat_clear_fail <= 1'b0;
+                        end
+                    end
+                    default: ;
+                endcase
+            end
+
+            // HW sets win same-cycle W1C races
+            if (set_done_pulse)       stat_done       <= 1'b1;
+            if (set_nack_pulse)       stat_nack       <= 1'b1;
+            if (set_arb_pulse)        stat_arb_lost   <= 1'b1;
+            if (set_to_pulse)         stat_timeout    <= 1'b1;
+            if (set_pec_err_pulse)    stat_pec_err    <= 1'b1;
+            if (set_clear_fail_pulse) stat_clear_fail <= 1'b1;
+        end
+    end
+
+    // TX FIFO
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            tx_wr_ptr <= 3'd0;
+            tx_rd_ptr <= 3'd0;
+            tx_count  <= 4'd0;
+        end else if (tx_fifo_clr) begin
+            tx_wr_ptr <= 3'd0;
+            tx_rd_ptr <= 3'd0;
+            tx_count  <= 4'd0;
+        end else begin
+            if (tx_fifo_push) begin
+                tx_fifo[tx_wr_ptr] <= pwdata[7:0];
+                tx_wr_ptr          <= tx_wr_ptr + 3'd1;
+            end
+            if (tx_fifo_pop) tx_rd_ptr <= tx_rd_ptr + 3'd1;
+            case ({tx_fifo_push, tx_fifo_pop})
+                2'b10:   tx_count <= tx_count + 4'd1;
+                2'b01:   tx_count <= tx_count - 4'd1;
+                default: tx_count <= tx_count;
+            endcase
+        end
+    end
+
+    // RX FIFO
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            rx_wr_ptr <= 3'd0;
+            rx_rd_ptr <= 3'd0;
+            rx_count  <= 4'd0;
+        end else if (rx_fifo_clr) begin
+            rx_wr_ptr <= 3'd0;
+            rx_rd_ptr <= 3'd0;
+            rx_count  <= 4'd0;
+        end else begin
+            if (rx_fifo_push) begin
+                rx_fifo[rx_wr_ptr] <= rx_push_byte;
+                rx_wr_ptr          <= rx_wr_ptr + 3'd1;
+            end
+            if (rx_fifo_pop) rx_rd_ptr <= rx_rd_ptr + 3'd1;
+            case ({rx_fifo_push, rx_fifo_pop})
+                2'b10:   rx_count <= rx_count + 4'd1;
+                2'b01:   rx_count <= rx_count - 4'd1;
+                default: rx_count <= rx_count;
+            endcase
+        end
+    end
+
+    // Effective CMD values on the launch cycle
+    wire        eff_ctrl_en  = (apb_write && (paddr == 8'h00) && pstrb[0]) ? pwdata[0] : ctrl_enable;
+    wire [9:0]  eff_addr     = {pstrb[1] ? pwdata[9:8] : cmd_slave_addr[9:8],
+                                pstrb[0] ? pwdata[7:0] : cmd_slave_addr[7:0]};
+    wire        eff_10bit    = pstrb[1] ? pwdata[10] : cmd_addr_10bit;
+    wire        eff_rw       = pstrb[1] ? pwdata[11] : cmd_rw;
+    wire        eff_gen_stop = pstrb[1] ? pwdata[12] : cmd_gen_stop;
+    wire        eff_pec_en   = pstrb[1] ? pwdata[13] : cmd_pec_en;
+    wire [3:0]  eff_len_raw  = pstrb[2] ? pwdata[19:16] : cmd_len;
+    wire [3:0]  eff_len      = (eff_len_raw > 4'd8) ? 4'd8 : eff_len_raw;
+
+    wire [7:0]  tx_peek_byte = tx_empty ? 8'h00 : tx_fifo[tx_rd_ptr];
+
+    // -------------------------------------------------------------------------
+    // Main I2C/SMBus FSM + External Bus Snoop + PEC + 9-SCL Clear
+    // -------------------------------------------------------------------------
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            mstate       <= M_IDLE;
+            qphase       <= 2'd0;
+            div_cnt      <= 16'd0;
+            stretch_cnt  <= 16'd0;
+            bit_idx      <= 3'd7;
+            shift_reg    <= 8'd0;
+            bytes_rem    <= 4'd0;
+            bus_hold     <= 1'b0;
+            is_rep_start <= 1'b0;
+            pec_crc      <= 8'h00;
+            clear_cnt    <= 4'd0;
+            scl_i_d      <= 1'b1;
+            sda_i_d      <= 1'b1;
+            ext_bus_busy <= 1'b0;
+            lat_addr     <= 10'd0;
+            lat_10bit    <= 1'b0;
+            lat_rw       <= 1'b0;
+            lat_gen_stop <= 1'b0;
+            lat_pec_en   <= 1'b0;
+            lat_prescale <= 16'd3;
+            scl_oen_r    <= 1'b1;
+            sda_oen_r    <= 1'b1;
+        end else begin
+            scl_i_d <= scl_i;
+            sda_i_d <= sda_i;
+
+            // External bus busy snooping
+            if (!eff_ctrl_en) begin
+                ext_bus_busy <= 1'b0;
+            end else if (busy && (mstate != M_WAIT_FREE) && arb_lost_hit) begin
+                ext_bus_busy <= 1'b1;
+            end else if (ext_start_det) begin
+                ext_bus_busy <= 1'b1;
+            end else if (ext_stop_det) begin
+                ext_bus_busy <= 1'b0;
+            end
+
+            if (!eff_ctrl_en) begin
+                mstate       <= M_IDLE;
+                qphase       <= 2'd0;
+                div_cnt      <= 16'd0;
+                stretch_cnt  <= 16'd0;
+                bus_hold     <= 1'b0;
+                scl_oen_r    <= 1'b1;
+                sda_oen_r    <= 1'b1;
+            end else if (busy && (mstate != M_WAIT_FREE) && (stretch_timeout_hit || arb_lost_hit)) begin
+                mstate      <= M_IDLE;
+                qphase      <= 2'd0;
+                stretch_cnt <= 16'd0;
+                bus_hold    <= 1'b0;
+                scl_oen_r   <= 1'b1;
+                sda_oen_r   <= 1'b1;
+            end else begin
+                if (scl_stretched) stretch_cnt <= stretch_cnt + 16'd1;
+                else               stretch_cnt <= 16'd0;
+
+                case (mstate)
+                    M_IDLE: begin
+                        if (cmd_bus_clear) begin
+                            lat_prescale <= reg_prescale;
+                            clear_cnt    <= 4'd9;
+                            qphase       <= 2'd0;
+                            div_cnt      <= reg_prescale;
+                            bus_hold     <= 1'b0;
+                            scl_oen_r    <= 1'b0;
+                            sda_oen_r    <= 1'b1;
+                            mstate       <= M_BUS_CLEAR;
+                        end else if (cmd_start_wr) begin
+                            lat_addr     <= eff_addr;
+                            lat_10bit    <= eff_10bit;
+                            lat_rw       <= eff_rw;
+                            lat_gen_stop <= eff_gen_stop;
+                            lat_pec_en   <= eff_pec_en;
+                            lat_prescale <= reg_prescale;
+                            bytes_rem    <= eff_len;
+                            is_rep_start <= bus_hold;
+                            qphase       <= 2'd0;
+                            div_cnt      <= reg_prescale;
+                            if (bus_hold) begin
+                                // Repeated START continues pec_crc!
+                                scl_oen_r <= 1'b0;
+                                sda_oen_r <= 1'b1;
+                                mstate    <= M_START;
+                            end else begin
+                                pec_crc   <= 8'h00;
+                                scl_oen_r <= 1'b1;
+                                sda_oen_r <= 1'b1;
+                                if (ext_bus_busy || !scl_i || !sda_i) begin
+                                    mstate <= M_WAIT_FREE;
+                                end else begin
+                                    mstate <= M_START;
+                                end
+                            end
+                        end
+                    end
+
+                    M_WAIT_FREE: begin
+                        scl_oen_r <= 1'b1;
+                        sda_oen_r <= 1'b1;
+                        if (ext_bus_busy || !scl_i || !sda_i) begin
+                            div_cnt <= lat_prescale;
+                        end else if (div_cnt != 16'd0) begin
+                            div_cnt <= div_cnt - 16'd1;
+                        end else begin
+                            div_cnt <= lat_prescale;
+                            qphase  <= 2'd0;
+                            pec_crc <= 8'h00;
+                            mstate  <= M_START;
+                        end
+                    end
+
+                    M_START: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                if (!is_rep_start) begin
+                                    case (qphase)
+                                        2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b0; qphase <= 2'd1; end
+                                        2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b0; qphase <= 2'd2; end
+                                        2'd2: begin scl_oen_r <= 1'b0; sda_oen_r <= 1'b0; qphase <= 2'd3; end
+                                        2'd3: begin
+                                            logic [7:0] ab;
+                                            ab = lat_10bit ? {5'b11110, lat_addr[9:8], 1'b0} : {lat_addr[6:0], lat_rw};
+                                            shift_reg <= ab;
+                                            pec_crc   <= crc8_update(pec_crc, ab);
+                                            sda_oen_r <= ab[7];
+                                            scl_oen_r <= 1'b0;
+                                            bit_idx   <= 3'd7;
+                                            qphase    <= 2'd0;
+                                            mstate    <= M_ADDR1_TX;
+                                        end
+                                    endcase
+                                end else begin
+                                    case (qphase)
+                                        2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd1; end
+                                        2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b0; qphase <= 2'd2; end
+                                        2'd2: begin scl_oen_r <= 1'b0; sda_oen_r <= 1'b0; qphase <= 2'd3; end
+                                        2'd3: begin
+                                            logic [7:0] ab;
+                                            ab = lat_10bit ? {5'b11110, lat_addr[9:8], 1'b0} : {lat_addr[6:0], lat_rw};
+                                            shift_reg <= ab;
+                                            pec_crc   <= crc8_update(pec_crc, ab);
+                                            sda_oen_r <= ab[7];
+                                            scl_oen_r <= 1'b0;
+                                            bit_idx   <= 3'd7;
+                                            qphase    <= 2'd0;
+                                            mstate    <= M_ADDR1_TX;
+                                        end
+                                    endcase
+                                end
+                            end
+                        end
+                    end
+
+                    M_ADDR1_TX, M_ADDR2_TX, M_R10_ADDR_TX, M_DATA_TX, M_PEC_TX: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin scl_oen_r <= 1'b0; qphase <= 2'd3; end
+                                    2'd3: begin
+                                        if (bit_idx != 3'd0) begin
+                                            bit_idx   <= bit_idx - 3'd1;
+                                            shift_reg <= {shift_reg[6:0], 1'b0};
+                                            sda_oen_r <= shift_reg[6];
+                                            scl_oen_r <= 1'b0;
+                                            qphase    <= 2'd0;
+                                        end else begin
+                                            sda_oen_r <= 1'b1;
+                                            scl_oen_r <= 1'b0;
+                                            qphase    <= 2'd0;
+                                            case (mstate)
+                                                M_ADDR1_TX:    mstate <= M_ADDR1_ACK;
+                                                M_ADDR2_TX:    mstate <= M_ADDR2_ACK;
+                                                M_R10_ADDR_TX: mstate <= M_R10_ADDR_ACK;
+                                                M_DATA_TX:     mstate <= M_DATA_TX_ACK;
+                                                default:       mstate <= M_PEC_TX_ACK;
+                                            endcase
+                                        end
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_ADDR1_ACK, M_ADDR2_ACK, M_R10_ADDR_ACK, M_DATA_TX_ACK, M_PEC_TX_ACK: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin
+                                        shift_reg[0] <= sda_i;
+                                        scl_oen_r    <= 1'b0;
+                                        qphase       <= 2'd3;
+                                    end
+                                    2'd3: begin
+                                        qphase <= 2'd0;
+                                        if (shift_reg[0] == 1'b1) begin
+                                            scl_oen_r <= 1'b0;
+                                            sda_oen_r <= 1'b0;
+                                            mstate    <= M_NACK_STOP;
+                                        end else begin
+                                            case (mstate)
+                                                M_ADDR1_ACK: begin
+                                                    if (lat_10bit) begin
+                                                        shift_reg <= lat_addr[7:0];
+                                                        pec_crc   <= crc8_update(pec_crc, lat_addr[7:0]);
+                                                        sda_oen_r <= lat_addr[7];
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_ADDR2_TX;
+                                                    end else if (bytes_rem == 4'd0) begin
+                                                        if (lat_pec_en) begin
+                                                            if (!lat_rw) begin
+                                                                shift_reg <= pec_crc;
+                                                                sda_oen_r <= pec_crc[7];
+                                                                scl_oen_r <= 1'b0;
+                                                                bit_idx   <= 3'd7;
+                                                                mstate    <= M_PEC_TX;
+                                                            end else begin
+                                                                shift_reg <= 8'd0;
+                                                                sda_oen_r <= 1'b1;
+                                                                scl_oen_r <= 1'b0;
+                                                                bit_idx   <= 3'd7;
+                                                                mstate    <= M_PEC_RX;
+                                                            end
+                                                        end else if (lat_gen_stop) begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b0;
+                                                            mstate    <= M_STOP;
+                                                        end else begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b1;
+                                                            bus_hold  <= 1'b1;
+                                                            mstate    <= M_IDLE;
+                                                        end
+                                                    end else if (!lat_rw) begin
+                                                        shift_reg <= tx_peek_byte;
+                                                        pec_crc   <= crc8_update(pec_crc, tx_peek_byte);
+                                                        sda_oen_r <= tx_peek_byte[7];
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_DATA_TX;
+                                                    end else begin
+                                                        shift_reg <= 8'd0;
+                                                        sda_oen_r <= 1'b1;
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_DATA_RX;
+                                                    end
+                                                end
+
+                                                M_ADDR2_ACK: begin
+                                                    if (lat_rw) begin
+                                                        scl_oen_r <= 1'b0;
+                                                        sda_oen_r <= 1'b1;
+                                                        mstate    <= M_R10_SR;
+                                                    end else if (bytes_rem == 4'd0) begin
+                                                        if (lat_pec_en) begin
+                                                            shift_reg <= pec_crc;
+                                                            sda_oen_r <= pec_crc[7];
+                                                            scl_oen_r <= 1'b0;
+                                                            bit_idx   <= 3'd7;
+                                                            mstate    <= M_PEC_TX;
+                                                        end else if (lat_gen_stop) begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b0;
+                                                            mstate    <= M_STOP;
+                                                        end else begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b1;
+                                                            bus_hold  <= 1'b1;
+                                                            mstate    <= M_IDLE;
+                                                        end
+                                                    end else begin
+                                                        shift_reg <= tx_peek_byte;
+                                                        pec_crc   <= crc8_update(pec_crc, tx_peek_byte);
+                                                        sda_oen_r <= tx_peek_byte[7];
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_DATA_TX;
+                                                    end
+                                                end
+
+                                                M_R10_ADDR_ACK: begin
+                                                    if (bytes_rem == 4'd0) begin
+                                                        if (lat_pec_en) begin
+                                                            shift_reg <= 8'd0;
+                                                            sda_oen_r <= 1'b1;
+                                                            scl_oen_r <= 1'b0;
+                                                            bit_idx   <= 3'd7;
+                                                            mstate    <= M_PEC_RX;
+                                                        end else if (lat_gen_stop) begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b0;
+                                                            mstate    <= M_STOP;
+                                                        end else begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b1;
+                                                            bus_hold  <= 1'b1;
+                                                            mstate    <= M_IDLE;
+                                                        end
+                                                    end else begin
+                                                        shift_reg <= 8'd0;
+                                                        sda_oen_r <= 1'b1;
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_DATA_RX;
+                                                    end
+                                                end
+
+                                                M_DATA_TX_ACK: begin
+                                                    if (bytes_rem > 4'd1) begin
+                                                        bytes_rem <= bytes_rem - 4'd1;
+                                                        shift_reg <= tx_peek_byte;
+                                                        pec_crc   <= crc8_update(pec_crc, tx_peek_byte);
+                                                        sda_oen_r <= tx_peek_byte[7];
+                                                        scl_oen_r <= 1'b0;
+                                                        bit_idx   <= 3'd7;
+                                                        mstate    <= M_DATA_TX;
+                                                    end else begin
+                                                        bytes_rem <= 4'd0;
+                                                        if (lat_pec_en) begin
+                                                            shift_reg <= pec_crc;
+                                                            sda_oen_r <= pec_crc[7];
+                                                            scl_oen_r <= 1'b0;
+                                                            bit_idx   <= 3'd7;
+                                                            mstate    <= M_PEC_TX;
+                                                        end else if (lat_gen_stop) begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b0;
+                                                            mstate    <= M_STOP;
+                                                        end else begin
+                                                            scl_oen_r <= 1'b0;
+                                                            sda_oen_r <= 1'b1;
+                                                            bus_hold  <= 1'b1;
+                                                            mstate    <= M_IDLE;
+                                                        end
+                                                    end
+                                                end
+
+                                                default: begin // M_PEC_TX_ACK
+                                                    if (lat_gen_stop) begin
+                                                        scl_oen_r <= 1'b0;
+                                                        sda_oen_r <= 1'b0;
+                                                        mstate    <= M_STOP;
+                                                    end else begin
+                                                        scl_oen_r <= 1'b0;
+                                                        sda_oen_r <= 1'b1;
+                                                        bus_hold  <= 1'b1;
+                                                        mstate    <= M_IDLE;
+                                                    end
+                                                end
+                                            endcase
+                                        end
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_R10_SR: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b0; qphase <= 2'd2; end
+                                    2'd2: begin scl_oen_r <= 1'b0; sda_oen_r <= 1'b0; qphase <= 2'd3; end
+                                    2'd3: begin
+                                        logic [7:0] ab;
+                                        ab = {5'b11110, lat_addr[9:8], 1'b1};
+                                        shift_reg <= ab;
+                                        pec_crc   <= crc8_update(pec_crc, ab);
+                                        sda_oen_r <= 1'b1;
+                                        scl_oen_r <= 1'b0;
+                                        bit_idx   <= 3'd7;
+                                        qphase    <= 2'd0;
+                                        mstate    <= M_R10_ADDR_TX;
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_DATA_RX, M_PEC_RX: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin
+                                        logic [7:0] rxb;
+                                        rxb       = {shift_reg[6:0], sda_i};
+                                        shift_reg <= rxb;
+                                        if (mstate == M_DATA_RX && bit_idx == 3'd0) begin
+                                            pec_crc <= crc8_update(pec_crc, rxb);
+                                        end
+                                        scl_oen_r <= 1'b0;
+                                        qphase    <= 2'd3;
+                                    end
+                                    2'd3: begin
+                                        if (bit_idx != 3'd0) begin
+                                            bit_idx   <= bit_idx - 3'd1;
+                                            sda_oen_r <= 1'b1;
+                                            scl_oen_r <= 1'b0;
+                                            qphase    <= 2'd0;
+                                        end else begin
+                                            if (mstate == M_DATA_RX) begin
+                                                // If PEC follows, ACK even the last data byte!
+                                                sda_oen_r <= ((bytes_rem == 4'd1) && !lat_pec_en) ? 1'b1 : 1'b0;
+                                                mstate    <= M_DATA_RX_ACK;
+                                            end else begin
+                                                // Always NACK the PEC byte
+                                                sda_oen_r <= 1'b1;
+                                                mstate    <= M_PEC_RX_ACK;
+                                            end
+                                            scl_oen_r <= 1'b0;
+                                            qphase    <= 2'd0;
+                                        end
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_DATA_RX_ACK, M_PEC_RX_ACK: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin scl_oen_r <= 1'b0; qphase <= 2'd3; end
+                                    2'd3: begin
+                                        qphase <= 2'd0;
+                                        if (mstate == M_DATA_RX_ACK && bytes_rem > 4'd1) begin
+                                            bytes_rem <= bytes_rem - 4'd1;
+                                            shift_reg <= 8'd0;
+                                            sda_oen_r <= 1'b1;
+                                            scl_oen_r <= 1'b0;
+                                            bit_idx   <= 3'd7;
+                                            mstate    <= M_DATA_RX;
+                                        end else if (mstate == M_DATA_RX_ACK && lat_pec_en) begin
+                                            bytes_rem <= 4'd0;
+                                            shift_reg <= 8'd0;
+                                            sda_oen_r <= 1'b1;
+                                            scl_oen_r <= 1'b0;
+                                            bit_idx   <= 3'd7;
+                                            mstate    <= M_PEC_RX;
+                                        end else begin
+                                            bytes_rem <= 4'd0;
+                                            if (lat_gen_stop) begin
+                                                scl_oen_r <= 1'b0;
+                                                sda_oen_r <= 1'b0;
+                                                mstate    <= M_STOP;
+                                            end else begin
+                                                scl_oen_r <= 1'b0;
+                                                sda_oen_r <= 1'b1;
+                                                bus_hold  <= 1'b1;
+                                                mstate    <= M_IDLE;
+                                            end
+                                        end
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_BUS_CLEAR: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin
+                                        if (sda_i == 1'b1) begin
+                                            // Slave released SDA! Finish with valid STOP
+                                            scl_oen_r    <= 1'b0;
+                                            sda_oen_r    <= 1'b0;
+                                            ext_bus_busy <= 1'b0;
+                                            qphase       <= 2'd0;
+                                            mstate       <= M_STOP;
+                                        end else begin
+                                            scl_oen_r <= 1'b0;
+                                            sda_oen_r <= 1'b1;
+                                            qphase    <= 2'd3;
+                                        end
+                                    end
+                                    2'd3: begin
+                                        qphase <= 2'd0;
+                                        if (clear_cnt > 4'd1) begin
+                                            clear_cnt <= clear_cnt - 4'd1;
+                                            scl_oen_r <= 1'b0;
+                                            sda_oen_r <= 1'b1;
+                                        end else begin
+                                            // Failed after 9 SCL pulses
+                                            clear_cnt <= 4'd0;
+                                            scl_oen_r <= 1'b1;
+                                            sda_oen_r <= 1'b1;
+                                            mstate    <= M_IDLE;
+                                        end
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    M_STOP, M_NACK_STOP: begin
+                        if (!scl_stretched) begin
+                            if (div_cnt != 16'd0) begin
+                                div_cnt <= div_cnt - 16'd1;
+                            end else begin
+                                div_cnt <= lat_prescale;
+                                case (qphase)
+                                    2'd0: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b0; qphase <= 2'd1; end
+                                    2'd1: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd2; end
+                                    2'd2: begin scl_oen_r <= 1'b1; sda_oen_r <= 1'b1; qphase <= 2'd3; end
+                                    2'd3: begin
+                                        scl_oen_r <= 1'b1;
+                                        sda_oen_r <= 1'b1;
+                                        bus_hold  <= 1'b0;
+                                        qphase    <= 2'd0;
+                                        mstate    <= M_IDLE;
+                                    end
+                                endcase
+                            end
+                        end
+                    end
+
+                    default: mstate <= M_IDLE;
+                endcase
+            end
+        end
+    end
+
+    // -------------------------------------------------------------------------
+    // APB Read Mux
+    // -------------------------------------------------------------------------
+    always_comb begin
+        prdata = 32'h0;
+        case (paddr)
+            8'h00: prdata = {31'd0, ctrl_enable};
+            8'h04: prdata = {16'd0, reg_prescale};
+            8'h08: prdata = {16'd0, reg_stretch_to};
+            8'h0C: prdata = {12'd0, cmd_len, 2'd0, cmd_pec_en, cmd_gen_stop, cmd_rw, cmd_addr_10bit, cmd_slave_addr};
+            8'h10: prdata = 32'h0;
+            8'h14: prdata = rx_empty ? 32'h0 : {24'd0, rx_fifo[rx_rd_ptr]};
+            8'h18: prdata = {23'd0, bus_busy, sda_i, scl_i, rx_empty, rx_full, tx_empty, tx_full, bus_hold, busy};
+            8'h1C: prdata = {20'd0, rx_count, 4'd0, tx_count};
+            8'h20: prdata = {26'd0, reg_int_en};
+            8'h24: prdata = {26'd0, int_stat_vec};
+            8'h28: prdata = {24'd0, pec_crc};
+            default: prdata = 32'h0;
+        endcase
+    end
+
+endmodule

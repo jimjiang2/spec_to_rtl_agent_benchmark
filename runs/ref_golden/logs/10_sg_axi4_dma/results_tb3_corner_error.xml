@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_tiny_1byte_and_3byte_4kb_crossing_copies" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb3_corner_error.py" lineno="17" time="0.06780028343200684" sim_time_ns="842.001" ratio_time="12418.841889420659" />
+    <testcase name="test_mid_chain_abort_isolates_other_channels" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb3_corner_error.py" lineno="38" time="0.08594512939453125" sim_time_ns="1332.001" ratio_time="15498.272088060363" />
+    <testcase name="test_axi_slverr_isolated_to_faulting_channel" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb3_corner_error.py" lineno="71" time="0.0617527961730957" sim_time_ns="862.0010000000002" ratio_time="13958.89827537161" />
+    <testcase name="test_heavy_stalls_and_mid_burst_reset" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb3_corner_error.py" lineno="99" time="0.06207132339477539" sim_time_ns="914.0009999999997" ratio_time="14725.01229250305" />
+  </testsuite>
+</testsuites>

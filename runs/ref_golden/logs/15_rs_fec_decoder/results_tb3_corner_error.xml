@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_uncorrectable_gt8_errors_preserve_raw_bytes" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb3_corner_error.py" lineno="9" time="0.8662240505218506" sim_time_ns="31392.001" ratio_time="36240.04780413117" />
+    <testcase name="test_heavy_in_valid_bubbles_and_out_ready_backpressure" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb3_corner_error.py" lineno="25" time="0.3475179672241211" sim_time_ns="12972.001" ratio_time="37327.56928689706" />
+    <testcase name="test_recovery_immediately_after_uncorrectable" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb3_corner_error.py" lineno="40" time="0.43764543533325195" sim_time_ns="15732.000999999997" ratio_time="35946.90982671993" />
+    <testcase name="test_mid_codeword_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb3_corner_error.py" lineno="57" time="0.2350754737854004" sim_time_ns="8484.001000000004" ratio_time="36090.54089472992" />
+  </testsuite>
+</testsuites>

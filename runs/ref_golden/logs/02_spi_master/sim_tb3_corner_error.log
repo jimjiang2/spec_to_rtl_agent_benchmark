@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/02_spi_master/results_tb3_corner_error.xml
+MODULE=testcase.tb3_corner_error TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/02_spi_master/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:27 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_live_sclk_clock_gating_48byte_tx_and_rx
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_clk_div_zero_max_speed
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_transfer_abort_and_clean_recovery
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_fifo_guards_clear_and_w1c
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_transfer_async_reset
+     0.00ns INFO     cocotb.regression                  running test_live_sclk_clock_gating_48byte_tx_and_rx (1/5)
+                                                          48-byte QSPI write & 48-byte QSPI read (3x FIFO depth) with deliberate TX-empty and RX-full pauses.
+ 14542.00ns INFO     cocotb.regression                  test_live_sclk_clock_gating_48byte_tx_and_rx passed
+ 14542.00ns INFO     cocotb.regression                  running test_clk_div_zero_max_speed (2/5)
+                                                          CLK_DIV=0 (2 sys_clk per SCLK) across Mode 0 & Mode 3 in 1-bit FD and 4-bit Read.
+ 17854.00ns INFO     cocotb.regression                  test_clk_div_zero_max_speed passed
+ 17854.00ns INFO     cocotb.regression                  running test_mid_transfer_abort_and_clean_recovery (3/5)
+                                                          Issue CTRL.ABORT mid-transaction: CS deasserts, OE=0, XFER_DONE NOT set, next transfer succeeds.
+ 19506.00ns INFO     cocotb.regression                  test_mid_transfer_abort_and_clean_recovery passed
+ 19506.00ns INFO     cocotb.regression                  running test_fifo_guards_clear_and_w1c (4/5)
+                                                          Test TX full drop protection, RX empty returns 0, FIFO_CLR self-clearing, W1C IRQ.
+ 20308.00ns INFO     cocotb.regression                  test_fifo_guards_clear_and_w1c passed
+ 20308.00ns INFO     cocotb.regression                  running test_mid_transfer_async_reset (5/5)
+                                                          Assert async reset mid-transaction and confirm clean recovery.
+ 21482.01ns INFO     cocotb.regression                  test_mid_transfer_async_reset passed
+ 21482.01ns INFO     cocotb.regression                  ********************************************************************************************************************************
+                                                        ** TEST                                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************
+                                                        ** testcase.tb3_corner_error.test_live_sclk_clock_gating_48byte_tx_and_rx   PASS       14542.00           0.44      33025.21  **
+                                                        ** testcase.tb3_corner_error.test_clk_div_zero_max_speed                    PASS        3312.00           0.10      33773.89  **
+                                                        ** testcase.tb3_corner_error.test_mid_transfer_abort_and_clean_recovery     PASS        1652.00           0.05      36574.07  **
+                                                        ** testcase.tb3_corner_error.test_fifo_guards_clear_and_w1c                 PASS         802.00           0.02      34745.71  **
+                                                        ** testcase.tb3_corner_error.test_mid_transfer_async_reset                  PASS        1174.00           0.03      36577.36  **
+                                                        ********************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                        21482.01           0.66      32726.68  **
+                                                        ********************************************************************************************************************************
+                                                        
+$finish at simulation time             21482005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 21482005 ps
+CPU Time:      1.130 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:27:05 2026

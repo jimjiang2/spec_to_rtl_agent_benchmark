@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_outputs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb1_smoke.py" lineno="13" time="0.002266407012939453" sim_time_ns="10.001" ratio_time="4412.711372185988" />
+    <testcase name="test_basic_exact_normal_ops" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb1_smoke.py" lineno="24" time="0.005249500274658203" sim_time_ns="152.001" ratio_time="28955.327563993098" />
+    <testcase name="test_tag_passthrough_and_pipelined_throughput" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb1_smoke.py" lineno="39" time="0.025768518447875977" sim_time_ns="742.001" ratio_time="28794.864613613863" />
+    <testcase name="test_single_rounding_vs_double_rounding_proof" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb1_smoke.py" lineno="48" time="0.004017353057861328" sim_time_ns="142.00099999999986" ratio_time="35346.90577471806" />
+  </testsuite>
+</testsuites>

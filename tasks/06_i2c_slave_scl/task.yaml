@@ -1,0 +1,32 @@
+id: 06_i2c_slave_scl
+title: 7-bit I2C Slave Register File (Pure SCL-Clocked)
+tier: Base
+difficulty_weight: 0.5
+top_module: i2c_slave_scl
+category: base_slave
+description: Pure scl-clocked 7-bit ID I2C slave directly operating a 256x8-bit register bank with address auto-increment, burst write/read, Repeated START write-then-read, and chained Repeated START sequences.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset Hi-Z & zeroed regs, single byte write + Sr read, multi-byte burst W/R, wrong 7-bit ID NACK
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 4
+    timeout_sec: 180
+    description: Write-then-Repeated-START-read, chained multi-Sr (W->Sr->R->Sr->W->Sr->R), current-address read, full 256-byte write/read sweep
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Address auto-increment wrap (0xFF->0x00), address-only pointer set + separate read, traffic to other slave IDs ignored without corrupting reg_ptr, async rst_n recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Constrained-random mix of burst writes, Sr reads, chained Sr transactions, and wrong-ID probes vs golden 256B register scoreboard

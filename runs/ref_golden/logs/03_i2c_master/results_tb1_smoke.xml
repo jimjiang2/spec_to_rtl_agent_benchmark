@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_hiz_and_defaults" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb1_smoke.py" lineno="28" time="0.008763551712036133" sim_time_ns="172.001" ratio_time="19626.859708463693" />
+    <testcase name="test_csr_read_write_and_strobes" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb1_smoke.py" lineno="44" time="0.009402275085449219" sim_time_ns="252.001" ratio_time="26802.13009189573" />
+    <testcase name="test_7bit_single_byte_write_and_read" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb1_smoke.py" lineno="60" time="0.16122961044311523" sim_time_ns="5092.000999999999" ratio_time="31582.294257273235" />
+    <testcase name="test_basic_smbus_pec_write_and_read" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/03_i2c_master/tb/testcase/tb1_smoke.py" lineno="83" time="0.3230748176574707" sim_time_ns="9492.001" ratio_time="29380.19455934067" />
+  </testsuite>
+</testsuites>

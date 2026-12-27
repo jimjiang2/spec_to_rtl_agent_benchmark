@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_29bit_extended_tx_and_rx" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb2_protocol.py" lineno="19" time="0.48320984840393066" sim_time_ns="21722.001" ratio_time="44953.556041436226" />
+    <testcase name="test_remote_frames_std_and_ext" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb2_protocol.py" lineno="39" time="0.191880464553833" sim_time_ns="9402.001" ratio_time="48999.26119035543" />
+    <testcase name="test_heavy_bit_stuffing_stress_payloads" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb2_protocol.py" lineno="57" time="1.2703375816345215" sim_time_ns="61262.001" ratio_time="48224.977270352996" />
+    <testcase name="test_acceptance_filter_acks_bus_but_filters_buffer" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb2_protocol.py" lineno="80" time="0.24779868125915527" sim_time_ns="10752.001000000004" ratio_time="43390.065457028155" />
+    <testcase name="test_dlc_zero_and_dlc_gt_8_clamp" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb2_protocol.py" lineno="103" time="0.47505903244018555" sim_time_ns="22712.001000000004" ratio_time="47808.79732638209" />
+  </testsuite>
+</testsuites>

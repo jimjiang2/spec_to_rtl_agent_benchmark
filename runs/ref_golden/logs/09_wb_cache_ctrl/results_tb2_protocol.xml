@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_exact_2way_lru_eviction" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb2_protocol.py" lineno="8" time="0.04000353813171387" sim_time_ns="452.001" ratio_time="11299.025563982907" />
+    <testcase name="test_dirty_eviction_writeback_before_refill" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb2_protocol.py" lineno="36" time="0.025429487228393555" sim_time_ns="372.001" ratio_time="14628.725961278466" />
+    <testcase name="test_flush_all_writes_back_all_dirty_and_keeps_valid" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb2_protocol.py" lineno="53" time="0.09651041030883789" sim_time_ns="1622.0010000000002" ratio_time="16806.487453628266" />
+    <testcase name="test_invalidate_line_discards_without_wb" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb2_protocol.py" lineno="81" time="0.017099380493164062" sim_time_ns="292.00099999999975" ratio_time="17076.70053407695" />
+    <testcase name="test_coherent_nc_access_hitting_cached_lines" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb2_protocol.py" lineno="102" time="0.028638839721679688" sim_time_ns="482.0010000000002" ratio_time="16830.3256935065" />
+  </testsuite>
+</testsuites>

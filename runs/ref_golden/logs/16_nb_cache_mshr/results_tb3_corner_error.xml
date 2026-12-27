@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_mshr_full_and_merge_saturation_backpressure" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb3_corner_error.py" lineno="9" time="0.028002023696899414" sim_time_ns="562.001" ratio_time="20070.01372769457" />
+    <testcase name="test_beat_interleaved_axi_r_and_heavy_backpressure" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb3_corner_error.py" lineno="34" time="0.024045228958129883" sim_time_ns="542.001" ratio_time="22540.895782019375" />
+    <testcase name="test_partial_strobe_coalesced_writes_and_dirty_eviction" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb3_corner_error.py" lineno="60" time="0.033382415771484375" sim_time_ns="902.001" ratio_time="27020.24341720946" />
+    <testcase name="test_mid_refill_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb3_corner_error.py" lineno="91" time="0.013589620590209961" sim_time_ns="344.001" ratio_time="25313.51024235513" />
+  </testsuite>
+</testsuites>

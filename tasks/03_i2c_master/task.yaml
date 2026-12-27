@@ -1,0 +1,32 @@
+id: 03_i2c_master
+title: Industrial I2C / SMBus Master Controller (7/10-bit, PEC CRC-8, Multi-Master Snoop, 9-SCL Bus Recovery)
+tier: L2
+difficulty_weight: 1.0
+top_module: i2c_master
+category: serial_protocol
+description: Industrial I2C/SMBus Master with APB4 CSR, 8B TX/RX FIFOs, 7/10-bit addressing, Repeated START, Slave Clock Stretching + Timeout, Multi-Master Arbitration Lost, External Multi-Master Bus-Busy Snooping, Hardware SMBus PEC (CRC-8 poly 0x07), and Hardware 9-SCL Stuck-SDA Bus Recovery.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset Hi-Z bus & CSR defaults, CSR R/W, 7-bit single-byte write & read, basic SMBus PEC write & read
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Multi-byte burst W/R, Repeated START (write-then-read) with chained SMBus PEC CRC-8, 10-bit addressing W/R, prescaler configs & address-only probe, PEC mismatch error detection
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: External multi-master bus-busy snooping & deferred START, 9-SCL stuck-SDA bus recovery (pass & CLEAR_FAIL), NACK auto-STOP + clock stretching timeout, multi-master arbitration lost, mid-transaction async reset
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Randomized multi-slave traffic mixing 7/10-bit, Repeated START, SMBus PEC (valid & corrupted), clock stretching, external master activity, and NACK injection

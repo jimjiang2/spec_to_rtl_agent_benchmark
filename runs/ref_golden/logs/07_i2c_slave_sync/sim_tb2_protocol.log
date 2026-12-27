@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/07_i2c_slave_sync/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/07_i2c_slave_sync/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:28 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_multi_frequency_scl_sweep
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_3mhz_write_then_sr_read
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_3mhz_chained_repeated_starts
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_3mhz_current_address_read
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_3mhz_full_256_byte_sweep
+     0.00ns INFO     cocotb.regression                  running test_multi_frequency_scl_sweep (1/5)
+                                                          Verify burst write & Sr read across 400 kHz, 1 MHz, 2 MHz, and 3 MHz SCL under 36 MHz clk.
+838904.74ns INFO     cocotb.regression                  test_multi_frequency_scl_sweep passed
+838904.74ns INFO     cocotb.regression                  running test_3mhz_write_then_sr_read (2/5)
+                                                          Write 4 bytes at 3 MHz without STOP, then Sr -> set ptr -> Sr -> read 4 bytes.
+879559.58ns INFO     cocotb.regression                  test_3mhz_write_then_sr_read passed
+879559.58ns INFO     cocotb.regression                  running test_3mhz_chained_repeated_starts (3/5)
+                                                          Chain W -> Sr -> R -> Sr -> W -> Sr -> R at max 3 MHz SCL without intermediate STOP.
+945214.32ns INFO     cocotb.regression                  test_3mhz_chained_repeated_starts passed
+945214.32ns INFO     cocotb.regression                  running test_3mhz_current_address_read (4/5)
+                                                          Pointer-only write followed by consecutive current-address reads at 3 MHz SCL.
+1005535.75ns INFO     cocotb.regression                  test_3mhz_current_address_read passed
+1005535.75ns INFO     cocotb.regression                  running test_3mhz_full_256_byte_sweep (5/5)
+                                                           Write and read all 256 registers in continuous bursts at 3 MHz SCL.
+2558434.54ns INFO     cocotb.regression                  test_3mhz_full_256_byte_sweep passed
+2558434.54ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                         ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *****************************************************************************************************************
+                                                         ** testcase.tb2_protocol.test_multi_frequency_scl_sweep      PASS      838904.74           4.77     175695.45  **
+                                                         ** testcase.tb2_protocol.test_3mhz_write_then_sr_read        PASS       40654.84           0.26     158861.80  **
+                                                         ** testcase.tb2_protocol.test_3mhz_chained_repeated_starts   PASS       65654.74           0.41     158583.12  **
+                                                         ** testcase.tb2_protocol.test_3mhz_current_address_read      PASS       60321.43           0.38     158088.99  **
+                                                         ** testcase.tb2_protocol.test_3mhz_full_256_byte_sweep       PASS     1552898.79           9.92     156490.64  **
+                                                         *****************************************************************************************************************
+                                                         ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                       2558434.54          15.76     162324.21  **
+                                                         *****************************************************************************************************************
+                                                         
+$finish at simulation time           2558434542
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2558434542 ps
+CPU Time:     15.780 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:29:06 2026

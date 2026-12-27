@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_fractional_configs_with_noise_and_cts" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb4_stress_rand.py" lineno="28" time="4.788518905639648" sim_time_ns="231572.001" ratio_time="48359.83851442405" />
+    <testcase name="test_random_loopback_fractional_burst" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb4_stress_rand.py" lineno="73" time="1.6990461349487305" sim_time_ns="73732.00099999999" ratio_time="43396.11472776452" />
+  </testsuite>
+</testsuites>

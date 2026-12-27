@@ -1,0 +1,32 @@
+id: 12_axi4_ooo_xbar
+title: 4x4 Full AXI4 Out-of-Order Interleaved Crossbar Interconnect
+tier: L4
+difficulty_weight: 3.5
+top_module: axi4_ooo_xbar
+category: interconnect
+description: 4-Master x 4-Slave Full AXI4 Out-of-Order Crossbar supporting up to 4 outstanding reads and 4 outstanding writes per master, strict same-ID ordering across slaves, mandatory different-ID out-of-order completion/overtaking, W-channel ordering, unmapped DECERR, fair round-robin arbitration, and deadlock-free backpressure.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, single-beat W/R from all 4 masters to all 4 slaves, multi-beat INCR burst, unmapped DECERR write & read
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: True 4x4 parallel non-blocking traffic, mandatory different-ID out-of-order read & write overtaking past stalled slave, strict same-ID ordering across slow & fast slaves, multi-master contention fair arbitration, W-channel ordering under interleaved AW bursts
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Per-master 4-deep outstanding saturation & backpressure, heavy BREADY/RREADY/WREADY stalls with AXI stability assertions, SLVERR + DECERR propagation without cross-master contamination, mid-burst async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 4-master concurrent randomized bursts with mixed IDs, variable slave latencies (0..18 cycles), SLVERR/DECERR, and deadlock-free circular AW stress against golden scoreboard

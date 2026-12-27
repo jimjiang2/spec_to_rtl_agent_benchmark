@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_outputs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb1_smoke.py" lineno="8" time="0.01163792610168457" sim_time_ns="102.101" ratio_time="8773.126681498781" />
+    <testcase name="test_basic_multibeat_packet" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb1_smoke.py" lineno="20" time="0.017641305923461914" sim_time_ns="294.651" ratio_time="16702.334922276434" />
+    <testcase name="test_store_and_forward_gating" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb1_smoke.py" lineno="31" time="0.019818544387817383" sim_time_ns="445.10099999999994" ratio_time="22458.813891175938" />
+    <testcase name="test_single_beat_packets" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb1_smoke.py" lineno="53" time="0.027861356735229492" sim_time_ns="493.15099999999995" ratio_time="17700.17894987977" />
+  </testsuite>
+</testsuites>

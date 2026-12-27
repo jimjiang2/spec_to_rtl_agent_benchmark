@@ -1,0 +1,178 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/11_can20b_ctrl/results_tb3_corner_error.xml
+MODULE=testcase.tb3_corner_error TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/11_can20b_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:30 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_arbitration_lost_and_seamless_rx_takeover
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_rx_stuff_and_crc_error_active_flag
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_tec_escalation_active_passive_busoff_and_recovery
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_listen_only_mode_receives_without_acking
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_frame_async_reset_recovery
+     0.00ns INFO     cocotb.regression                  running test_arbitration_lost_and_seamless_rx_takeover (1/5)
+                                                          DUT transmits lower-priority ID 0x350 while peer transmits higher-priority ID 0x120 simultaneously;
+                                                          DUT must lose arbitration cleanly, receive 0x120 seamlessly (and ACK it!), and set ARB_LOST.
+  6222.00ns INFO     cocotb.regression                  test_arbitration_lost_and_seamless_rx_takeover passed
+  6222.00ns INFO     cocotb.regression                  running test_rx_stuff_and_crc_error_active_flag (2/5)
+                                                          Inject RX stuff error and RX CRC error; verify no ACK, Active Error Flag driven, REC increments, LAST_ERR set.
+DBG-PEERSTART t=6334001 len=54 b0=0
+DBG-PEERBIT t=6334001 bit=0
+DBG-PEERBIT t=6414001 bit=0
+DBG-PEERBIT t=6494001 bit=0
+DBG-PEERBIT t=6574001 bit=1
+DBG-PEERBIT t=6654001 bit=0
+DBG-PEERBIT t=6734001 bit=0
+DBG-PEERBIT t=6814001 bit=0
+DBG-PEERBIT t=6894001 bit=0
+DBG-PEERBIT t=6974001 bit=0
+DBG-PEERBIT t=7054001 bit=1
+DBG-PEERBIT t=7134001 bit=0
+DBG-PEERBIT t=7214001 bit=0
+DBG-PEERBIT t=7294001 bit=1
+DBG-PEERBIT t=7374001 bit=0
+DBG-PEERBIT t=7454001 bit=0
+DBG-PEERBIT t=7534001 bit=0
+DBG-PEERBIT t=7614001 bit=0
+DBG-PEERBIT t=7694001 bit=0
+DBG-PEERBIT t=7774001 bit=1
+DBG-PEERBIT t=7854001 bit=1
+DBG-PEERBIT t=7934001 bit=0
+DBG-PEERBIT t=8014001 bit=0
+DBG-PEERBIT t=8094001 bit=0
+DBG-PEERBIT t=8174001 bit=0
+DBG-PEERBIT t=8254001 bit=1
+DBG-PEERBIT t=8334001 bit=0
+DBG-PEERBIT t=8414001 bit=0
+DBG-PEERBIT t=8494001 bit=1
+DBG-PEERBIT t=8574001 bit=0
+DBG-PEERBIT t=8654001 bit=0
+DBG-PEERBIT t=8734001 bit=0
+DBG-PEERBIT t=8814001 bit=1
+DBG-PEERBIT t=8894001 bit=1
+DBG-PEERBIT t=8974001 bit=0
+DBG-PEERBIT t=9054001 bit=1
+DBG-PEERBIT t=9134001 bit=0
+DBG-PEERBIT t=9214001 bit=0
+DBG-PEERBIT t=9294001 bit=1
+DBG-PEERBIT t=9374001 bit=0
+DBG-PEERBIT t=9454001 bit=0
+DBG-PEERBIT t=9534001 bit=1
+DBG-PEERBIT t=9614001 bit=1
+DBG-PEERBIT t=9694001 bit=0
+DBG-PEERBIT t=9774001 bit=0
+DBG-PEERBIT t=9854001 bit=1
+DBG-PEERBIT t=9934001 bit=1
+DBG-PEERBIT t=10014001 bit=1
+DBG-PEERBIT t=10094001 bit=1
+DBG-PEERBIT t=10174001 bit=1
+DBG-PEERBIT t=10254001 bit=0
+DBG-PEERBIT t=10334001 bit=1
+DBG-PEERBIT t=10414001 bit=0
+DBG-PEERBIT t=10494001 bit=0
+DBG-PEERBIT t=10574001 bit=1
+DBG-PEERSTART t=12234001 len=54 b0=0
+DBG-PEERBIT t=12234001 bit=0
+DBG-PEERBIT t=12314001 bit=0
+DBG-PEERBIT t=12394001 bit=0
+DBG-PEERBIT t=12474001 bit=1
+DBG-PEERBIT t=12554001 bit=0
+DBG-PEERBIT t=12634001 bit=0
+DBG-PEERBIT t=12714001 bit=0
+DBG-PEERBIT t=12794001 bit=0
+DBG-PEERBIT t=12874001 bit=0
+DBG-PEERBIT t=12954001 bit=0
+DBG-PEERBIT t=13034001 bit=0
+DBG-PEERBIT t=13114001 bit=0
+DBG-PEERBIT t=13194001 bit=0
+DBG-PEERBIT t=13274001 bit=0
+DBG-PEERBIT t=13354001 bit=0
+ 14994.00ns INFO     cocotb.regression                  test_rx_stuff_and_crc_error_active_flag passed
+ 14994.00ns INFO     cocotb.regression                  running test_tec_escalation_active_passive_busoff_and_recovery (3/5)
+                                                          Deny ACK repeatedly (ONE_SHOT) to escalate TEC: Active -> Passive (>=128) -> Bus-Off (256), then recover after 128 recessive bits.
+188256.00ns INFO     cocotb.regression                  test_tec_escalation_active_passive_busoff_and_recovery passed
+188256.00ns INFO     cocotb.regression                  running test_listen_only_mode_receives_without_acking (4/5)
+                                                          In LISTEN_ONLY mode, DUT receives valid frames into RX buffer without ever driving dominant ACK.
+DBG-PEERSTART t=188368003 len=52 b0=0
+DBG-PEERBIT t=188368003 bit=0
+DBG-PEERBIT t=188448003 bit=1
+DBG-PEERBIT t=188528003 bit=0
+DBG-PEERBIT t=188608003 bit=0
+DBG-PEERBIT t=188688003 bit=0
+DBG-PEERBIT t=188768003 bit=1
+DBG-PEERBIT t=188848003 bit=0
+DBG-PEERBIT t=188928003 bit=0
+DBG-PEERBIT t=189008003 bit=0
+DBG-PEERBIT t=189088003 bit=1
+DBG-PEERBIT t=189168003 bit=0
+DBG-PEERBIT t=189248003 bit=0
+DBG-PEERBIT t=189328003 bit=0
+DBG-PEERBIT t=189408003 bit=0
+DBG-PEERBIT t=189488003 bit=0
+DBG-PEERBIT t=189568003 bit=1
+DBG-PEERBIT t=189648003 bit=0
+DBG-PEERBIT t=189728003 bit=0
+DBG-PEERBIT t=189808003 bit=1
+DBG-PEERBIT t=189888003 bit=0
+DBG-PEERBIT t=189968003 bit=0
+DBG-PEERBIT t=190048003 bit=1
+DBG-PEERBIT t=190128003 bit=1
+DBG-PEERBIT t=190208003 bit=1
+DBG-PEERBIT t=190288003 bit=0
+DBG-PEERBIT t=190368003 bit=1
+DBG-PEERBIT t=190448003 bit=1
+DBG-PEERBIT t=190528003 bit=1
+DBG-PEERBIT t=190608003 bit=1
+DBG-PEERBIT t=190688003 bit=0
+DBG-PEERBIT t=190768003 bit=0
+DBG-PEERBIT t=190848003 bit=0
+DBG-PEERBIT t=190928003 bit=1
+DBG-PEERBIT t=191008003 bit=0
+DBG-PEERBIT t=191088003 bit=0
+DBG-PEERBIT t=191168003 bit=0
+DBG-PEERBIT t=191248003 bit=1
+DBG-PEERBIT t=191328003 bit=0
+DBG-PEERBIT t=191408003 bit=1
+DBG-PEERBIT t=191488003 bit=1
+DBG-PEERBIT t=191568003 bit=0
+DBG-PEERBIT t=191648003 bit=0
+DBG-PEERBIT t=191728003 bit=1
+DBG-PEERBIT t=191808003 bit=1
+DBG-PEERBIT t=191888003 bit=0
+DBG-PEERBIT t=191968003 bit=0
+DBG-PEERBIT t=192048003 bit=0
+DBG-PEERBIT t=192128003 bit=1
+DBG-PEERBIT t=192208003 bit=1
+DBG-PEERBIT t=192288003 bit=0
+DBG-PEERBIT t=192368003 bit=1
+DBG-PEERBIT t=192448003 bit=1
+193568.00ns INFO     cocotb.regression                  test_listen_only_mode_receives_without_acking passed
+193568.00ns INFO     cocotb.regression                  running test_mid_frame_async_reset_recovery (5/5)
+                                                          Assert async reset mid-TX-frame; verify immediate recessive can_tx=1 and clean post-reset TX.
+198652.01ns INFO     cocotb.regression                  test_mid_frame_async_reset_recovery passed
+198652.01ns INFO     cocotb.regression                  ******************************************************************************************************************************************
+                                                        ** TEST                                                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************************************************
+                                                        ** testcase.tb3_corner_error.test_arbitration_lost_and_seamless_rx_takeover           PASS        6222.00           0.13      47865.45  **
+                                                        ** testcase.tb3_corner_error.test_rx_stuff_and_crc_error_active_flag                  PASS        8772.00           0.18      49082.96  **
+                                                        ** testcase.tb3_corner_error.test_tec_escalation_active_passive_busoff_and_recovery   PASS      173262.00           3.58      48387.57  **
+                                                        ** testcase.tb3_corner_error.test_listen_only_mode_receives_without_acking            PASS        5312.00           0.11      47697.96  **
+                                                        ** testcase.tb3_corner_error.test_mid_frame_async_reset_recovery                      PASS        5084.00           0.11      45646.09  **
+                                                        ******************************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                                 198652.01           4.12      48158.46  **
+                                                        ******************************************************************************************************************************************
+                                                        
+$finish at simulation time            198652005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 198652005 ps
+CPU Time:      4.500 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:30:59 2026

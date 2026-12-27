@@ -1,0 +1,38 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/05_spi_slave_reg/results_tb4_stress_rand.xml
+MODULE=testcase.tb4_stress_rand TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/05_spi_slave_reg/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:28 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb4_stress_rand.test_random_all_4_modes_n1_scoreboard
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb4_stress_rand.test_random_n2_scoreboard
+     0.00ns INFO     cocotb.regression                  running test_random_all_4_modes_n1_scoreboard (1/2)
+                                                          40 random variable-length bursts across all 4 (CPOL, CPHA) modes at N_BYTES=1 vs golden memory.
+518900.00ns INFO     cocotb.regression                  test_random_all_4_modes_n1_scoreboard passed
+518900.00ns INFO     cocotb.regression                  running test_random_n2_scoreboard (2/2)
+                                                          30 random variable-length 16-bit bursts on Mode 0 & Mode 3 (N_BYTES=2) vs golden memory.
+1039320.00ns INFO     cocotb.regression                  test_random_n2_scoreboard passed
+1039320.00ns INFO     cocotb.regression                  ************************************************************************************************************************
+                                                         ** TEST                                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         ************************************************************************************************************************
+                                                         ** testcase.tb4_stress_rand.test_random_all_4_modes_n1_scoreboard   PASS      518900.00           3.01     172654.56  **
+                                                         ** testcase.tb4_stress_rand.test_random_n2_scoreboard               PASS      520420.00           2.98     174683.24  **
+                                                         ************************************************************************************************************************
+                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                              1039320.00           5.99     173429.71  **
+                                                         ************************************************************************************************************************
+                                                         
+$finish at simulation time           1039320002
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1039320002 ps
+CPU Time:      6.380 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:28:17 2026

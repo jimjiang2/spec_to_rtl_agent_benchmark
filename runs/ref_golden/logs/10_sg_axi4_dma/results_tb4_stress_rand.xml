@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_4channel_concurrent_random_sg_chains" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb4_stress_rand.py" lineno="16" time="0.6417205333709717" sim_time_ns="11622.001" ratio_time="18110.68899252667" />
+    <testcase name="test_random_back_to_back_restarts" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/10_sg_axi4_dma/tb/testcase/tb4_stress_rand.py" lineno="76" time="0.5080404281616211" sim_time_ns="8872.001" ratio_time="17463.179125535225" />
+  </testsuite>
+</testsuites>

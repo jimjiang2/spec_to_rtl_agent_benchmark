@@ -1,0 +1,9 @@
+TP_ID,Feature,Description,Testcase,Result
+TP001,Reset,Async active-low reset clears cnt to 0 during reset,test_counter_reset,PASS
+TP002,Reset,Counting resumes from 0 after reset release (first edge counts),test_counter_reset,PASS
+TP003,Reset,Async reset clears cnt mid-count without clock edge,test_counter_reset,PASS
+TP004,Count,Per-cycle +1 increment with en=1,test_counter_full,PASS
+TP005,Count,Wrap-around 255 -> 0 with no skipped/duplicated values,test_counter_full,PASS
+TP006,Enable,cnt holds when en=0 (10-cycle hold mid-loop),test_counter_full,PASS
+TP007,Carry,carry == (en & cnt==255) every cycle incl. rollover,test_counter_full,PASS
+TP008,Random,1000-cycle random-enable stress vs golden model (seeds 312/777),test_counter_random,PASS

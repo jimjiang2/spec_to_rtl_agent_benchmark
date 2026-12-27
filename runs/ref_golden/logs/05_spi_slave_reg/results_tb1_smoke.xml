@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_zeroed_regs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb1_smoke.py" lineno="8" time="0.023731470108032227" sim_time_ns="3360.001" ratio_time="141584.1911480555" />
+    <testcase name="test_mode0_n1_single_rw" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb1_smoke.py" lineno="17" time="0.030741453170776367" sim_time_ns="5200.001" ratio_time="169152.7388478583" />
+    <testcase name="test_mode0_n1_auto_inc_burst" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb1_smoke.py" lineno="29" time="0.05267047882080078" sim_time_ns="6620.001" ratio_time="125687.12394893987" />
+    <testcase name="test_invalid_nop_opcode_ignored" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/05_spi_slave_reg/tb/testcase/tb1_smoke.py" lineno="40" time="0.023192167282104492" sim_time_ns="4120.001" ratio_time="177646.2264127885" />
+  </testsuite>
+</testsuites>

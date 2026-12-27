@@ -1,0 +1,32 @@
+id: 07_i2c_slave_sync
+title: 7-bit I2C Slave Register File (36MHz Sync Clock, up to 3MHz SCL)
+tier: Base
+difficulty_weight: 0.5
+top_module: i2c_slave_sync
+category: base_slave
+description: Synchronous-clocked (36MHz system clk) 7-bit ID I2C slave supporting up to 3MHz SCL bus speed, input synchronization, 256x8-bit internal register bank with address auto-increment, burst W/R, and Repeated START sequences.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset Hi-Z & zeroed regs, 1MHz single W/Sr-R, 3MHz burst W/R, wrong 7-bit ID NACK
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Multi-frequency SCL sweep (400kHz / 1MHz / 2MHz / 3MHz), Repeated START combined W->R, chained multi-Sr at 3MHz, current-address read, full 256B sweep at 3MHz
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Address wrap 0xFF->0x00 at 3MHz, async phase offset sweep at 3MHz, wrong-ID isolation preserving reg_ptr, mid-transaction async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Constrained-random mixed speeds (400kHz..3MHz) W/R/Sr/current-read/wrong-ID scoreboard and 3MHz chained Sr stress

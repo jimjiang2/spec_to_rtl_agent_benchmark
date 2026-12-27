@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_outputs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb1_smoke.py" lineno="8" time="0.002060413360595703" sim_time_ns="10.001" ratio_time="4853.880386947466" />
+    <testcase name="test_zero_error_passthrough" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb1_smoke.py" lineno="19" time="0.14760804176330566" sim_time_ns="5172.001" ratio_time="35038.74814824435" />
+    <testcase name="test_single_error_boundary_positions" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb1_smoke.py" lineno="29" time="0.6516828536987305" sim_time_ns="23562.001" ratio_time="36155.625188341364" />
+    <testcase name="test_two_byte_error_correction" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb1_smoke.py" lineno="41" time="0.21536755561828613" sim_time_ns="7902.001" ratio_time="36690.7679168044" />
+  </testsuite>
+</testsuites>

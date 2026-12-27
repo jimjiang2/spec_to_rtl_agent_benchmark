@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/03_i2c_master/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/03_i2c_master/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:27 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_multibyte_burst_write_and_read
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_repeated_start_chained_smbus_pec
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_10bit_addressing_write_read_and_pec
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_prescaler_variants_and_addr_probe
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_pec_mismatch_error_detection
+     0.00ns INFO     cocotb.regression                  running test_multibyte_burst_write_and_read (1/5)
+                                                          8-byte full-FIFO burst write and 8-byte read.
+ 20492.00ns INFO     cocotb.regression                  test_multibyte_burst_write_and_read passed
+ 20492.00ns INFO     cocotb.regression                  running test_repeated_start_chained_smbus_pec (2/5)
+                                                          Standard SMBus Read Word with PEC: S | AddrW | Cmd | Sr | AddrR | Data0 | Data1 | PEC | P.
+ 27684.00ns INFO     cocotb.regression                  test_repeated_start_chained_smbus_pec passed
+ 27684.00ns INFO     cocotb.regression                  running test_10bit_addressing_write_read_and_pec (3/5)
+                                                          10-bit addressing write and read (with internal Sr) including PEC CRC-8.
+ 42696.00ns INFO     cocotb.regression                  test_10bit_addressing_write_read_and_pec passed
+ 42696.00ns INFO     cocotb.regression                  running test_prescaler_variants_and_addr_probe (4/5)
+                                                          Verify PRESCALE=1 and PRESCALE=6 plus LEN=0 address-only probe.
+ 46948.00ns INFO     cocotb.regression                  test_prescaler_variants_and_addr_probe passed
+ 46948.00ns INFO     cocotb.regression                  running test_pec_mismatch_error_detection (5/5)
+                                                          Slave returns corrupted PEC byte -> master MUST set sticky INT_STAT.PEC_ERR and IRQ.
+ 51760.00ns INFO     cocotb.regression                  test_pec_mismatch_error_detection passed
+ 51760.00ns INFO     cocotb.regression                  ************************************************************************************************************************
+                                                        ** TEST                                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_multibyte_burst_write_and_read        PASS       20492.00           0.66      31159.30  **
+                                                        ** testcase.tb2_protocol.test_repeated_start_chained_smbus_pec      PASS        7192.00           0.22      32095.81  **
+                                                        ** testcase.tb2_protocol.test_10bit_addressing_write_read_and_pec   PASS       15012.00           0.47      32019.32  **
+                                                        ** testcase.tb2_protocol.test_prescaler_variants_and_addr_probe     PASS        4252.00           0.14      30156.03  **
+                                                        ** testcase.tb2_protocol.test_pec_mismatch_error_detection          PASS        4812.00           0.15      32134.38  **
+                                                        ************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                51760.00           1.65      31311.73  **
+                                                        ************************************************************************************************************************
+                                                        
+$finish at simulation time             51760005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 51760005 ps
+CPU Time:      2.120 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:27:25 2026

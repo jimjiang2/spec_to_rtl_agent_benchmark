@@ -1,0 +1,32 @@
+id: 09_wb_cache_ctrl
+title: 2-Way Set-Associative Write-Back Cache Controller (AXI4 Burst, LRU, Coherent NC Bypass)
+tier: L3
+difficulty_weight: 1.5
+top_module: wb_cache_ctrl
+category: memory_subsystem
+description: 2-way set-associative write-back cache controller (16 sets x 2 ways x 4-word lines) with downstream AXI4 burst master, exact LRU replacement, dirty line write-back, byte-masked write-allocate, coherent non-cacheable bypass, and line invalidate / full flush commands.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, read miss refill & read hit, write-allocate miss & hit with wstrb, non-cacheable bypass R/W
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Exact 2-way LRU eviction ordering, dirty line write-back before refill, FLUSH_ALL dirty sweep, INVALIDATE_LINE discard, coherent NC access hitting cached dirty/clean lines
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: Heavy AXI4 channel stalls (AW/W/B/AR/R independent delays), cpu_resp_ready backpressure stability, AXI SLVERR propagation on read/write, same-set 3-way thrashing with partial wstrb, mid-miss async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 400+ randomized cacheable/NC/flush/invalidate ops with random byte strobes & AXI4 stalls vs byte-accurate golden memory scoreboard + strict AXI4 burst checker

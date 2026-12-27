@@ -1,0 +1,32 @@
+id: 05_spi_slave_reg
+title: 4-Wire SCLK-Clocked Parameterized SPI Slave Register File
+tier: Base
+difficulty_weight: 0.5
+top_module: spi_slave_reg
+category: base_slave
+description: Pure spi_sclk-clocked 4-wire SPI slave supporting parameterized CPOL/CPHA (all 4 modes) and byte width N_BYTES, frame format reg_addr(8*N) + op(8b) + unlimited data(8*N*X) with auto-incrementing register addressing.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset zeroed regs, Mode 0 N=1 single write/read, multi-word burst write/read, NOP opcode ignored
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 4
+    timeout_sec: 180
+    description: All 4 parameterized CPOL/CPHA modes (0..3), parameterized N_BYTES=2 (16-bit addr/data) in Mode 0 & Mode 3, long continuous burst (X=64)
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Address wrap-around (255->0) during continuous burst, unlimited-length burst (X=300 > REG_DEPTH), early cs_n abort without corruption, async rst_n recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Constrained-random variable-length R/W bursts across all 4 modes and N_BYTES=1,2 against golden memory scoreboard

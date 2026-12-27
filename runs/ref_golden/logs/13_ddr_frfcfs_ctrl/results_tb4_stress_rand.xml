@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_multibank_frfcfs_with_hotspots" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb4_stress_rand.py" lineno="8" time="0.2701234817504883" sim_time_ns="7552.001" ratio_time="27957.587955925082" />
+    <testcase name="test_random_streaming_high_throughput_mix" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb4_stress_rand.py" lineno="60" time="0.11157727241516113" sim_time_ns="2962.001" ratio_time="26546.6338787963" />
+  </testsuite>
+</testsuites>

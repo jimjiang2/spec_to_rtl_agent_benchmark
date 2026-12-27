@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_fast_write_slow_read_7to1" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb2_protocol.py" lineno="9" time="0.2834298610687256" sim_time_ns="5316.601" ratio_time="18758.08349886902" />
+    <testcase name="test_slow_write_fast_read_1to7" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb2_protocol.py" lineno="22" time="0.18855786323547363" sim_time_ns="3356.6009999999997" ratio_time="17801.437407085115" />
+    <testcase name="test_irrational_clock_ratio_backpressure" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb2_protocol.py" lineno="34" time="0.3118417263031006" sim_time_ns="4949.766000000001" ratio_time="15872.686630746075" />
+    <testcase name="test_full_capacity_64beat_packet" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb2_protocol.py" lineno="55" time="0.11527705192565918" sim_time_ns="1734.6509999999998" ratio_time="15047.669688141019" />
+  </testsuite>
+</testsuites>

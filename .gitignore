@@ -1,0 +1,22 @@
+# Internal environment setup guide (kept local only)
+env_request.md
+
+# Python
+__pycache__/
+*.py[cod]
+
+# cocotb build artifacts
+sim_build/
+results.xml
+
+# Agent scratch workspaces
+scratch/
+
+# Synopsys VCS artifacts
+simv
+simv.daidir/
+csrc/
+*.daidir
+*.vpd
+*.fsdb
+*.vcd

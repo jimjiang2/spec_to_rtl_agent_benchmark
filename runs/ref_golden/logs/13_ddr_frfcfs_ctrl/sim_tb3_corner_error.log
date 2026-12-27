@@ -1,0 +1,48 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb3_corner_error.xml
+MODULE=testcase.tb3_corner_error TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/13_ddr_frfcfs_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:31 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_periodic_auto_refresh_under_continuous_load
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_queue_saturation_and_heavy_rsp_backpressure
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_single_bank_row_thrashing
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_traffic_async_reset_recovery
+     0.00ns INFO     cocotb.regression                  running test_periodic_auto_refresh_under_continuous_load (1/4)
+                                                          Saturate controller for ~320 cycles (> 2x T_REFI); verify >= 2 clean CMD_REFs within bounded latency!
+  3212.00ns INFO     cocotb.regression                  test_periodic_auto_refresh_under_continuous_load passed
+  3212.00ns INFO     cocotb.regression                  running test_queue_saturation_and_heavy_rsp_backpressure (2/4)
+                                                          Fill 8-entry queue completely while stalling rsp_ready heavily -> ZERO dropped reads & exact stability.
+  5404.00ns INFO     cocotb.regression                  test_queue_saturation_and_heavy_rsp_backpressure passed
+  5404.00ns INFO     cocotb.regression                  running test_single_bank_row_thrashing (3/4)
+                                                          Hammer Bank 0 with 16 alternating different rows to stress PRE/ACT/tRAS/tRP/tWR edge cases.
+  8836.00ns INFO     cocotb.regression                  test_single_bank_row_thrashing passed
+  8836.00ns INFO     cocotb.regression                  running test_mid_traffic_async_reset_recovery (4/4)
+                                                          Assert async reset mid-ACT/RD pipeline and confirm clean post-reset timing & operation.
+  9200.00ns INFO     cocotb.regression                  test_mid_traffic_async_reset_recovery passed
+  9200.00ns INFO     cocotb.regression                  ************************************************************************************************************************************
+                                                        ** TEST                                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************************************
+                                                        ** testcase.tb3_corner_error.test_periodic_auto_refresh_under_continuous_load   PASS        3212.00           0.11      28113.28  **
+                                                        ** testcase.tb3_corner_error.test_queue_saturation_and_heavy_rsp_backpressure   PASS        2192.00           0.08      25959.28  **
+                                                        ** testcase.tb3_corner_error.test_single_bank_row_thrashing                     PASS        3432.00           0.12      28238.88  **
+                                                        ** testcase.tb3_corner_error.test_mid_traffic_async_reset_recovery              PASS         364.00           0.01      28269.13  **
+                                                        ************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                             9200.00           0.34      26812.18  **
+                                                        ************************************************************************************************************************************
+                                                        
+$finish at simulation time              9200004
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 9200004 ps
+CPU Time:      0.840 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:31:41 2026

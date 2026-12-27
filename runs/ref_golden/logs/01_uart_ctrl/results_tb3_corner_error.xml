@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_majority_vote_noise_glitch_rejection" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb3_corner_error.py" lineno="34" time="0.05511069297790527" sim_time_ns="2092.001" ratio_time="37959.983570497214" />
+    <testcase name="test_line_break_generation_and_detection" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb3_corner_error.py" lineno="55" time="0.09447431564331055" sim_time_ns="4422.001" ratio_time="46806.38298239009" />
+    <testcase name="test_framing_parity_and_overrun_errors" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb3_corner_error.py" lineno="90" time="0.662755012512207" sim_time_ns="31792.000999999997" ratio_time="47969.46141454409" />
+    <testcase name="test_fifo_clear_full_and_empty_guards" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb3_corner_error.py" lineno="122" time="0.014259576797485352" sim_time_ns="552.0010000000038" ratio_time="38710.89639191453" />
+    <testcase name="test_mid_frame_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb3_corner_error.py" lineno="138" time="0.04373359680175781" sim_time_ns="2184.0009999999966" ratio_time="49938.74640359362" />
+  </testsuite>
+</testsuites>

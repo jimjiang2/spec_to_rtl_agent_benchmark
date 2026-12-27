@@ -1,0 +1,48 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/12_axi4_ooo_xbar/results_tb1_smoke.xml
+MODULE=testcase.tb1_smoke TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/12_axi4_ooo_xbar/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:31 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_reset_outputs
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_all_4x4_master_slave_pairs
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_multibeat_incr_burst
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_unmapped_decerr_write_and_read
+     0.00ns INFO     cocotb.regression                  running test_reset_outputs (1/4)
+                                                          During async reset, all crossbar valid/ready outputs must be 0.
+    10.00ns INFO     cocotb.regression                  test_reset_outputs passed
+    10.00ns INFO     cocotb.regression                  running test_all_4x4_master_slave_pairs (2/4)
+                                                          Every master M0..M3 writes and reads back every slave S0..S3.
+  1202.00ns INFO     cocotb.regression                  test_all_4x4_master_slave_pairs passed
+  1202.00ns INFO     cocotb.regression                  running test_multibeat_incr_burst (3/4)
+                                                          8-beat INCR write & read burst through Slave 2.
+  1484.00ns INFO     cocotb.regression                  test_multibeat_incr_burst passed
+  1484.00ns INFO     cocotb.regression                  running test_unmapped_decerr_write_and_read (4/4)
+                                                          Unmapped address (>= 0x0004_0000) returns DECERR without touching any slave.
+  1616.00ns INFO     cocotb.regression                  test_unmapped_decerr_write_and_read passed
+  1616.00ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** testcase.tb1_smoke.test_reset_outputs                    PASS          10.00           0.01       1140.89  **
+                                                        ** testcase.tb1_smoke.test_all_4x4_master_slave_pairs       PASS        1192.00           0.12       9870.83  **
+                                                        ** testcase.tb1_smoke.test_multibeat_incr_burst             PASS         282.00           0.03      10246.26  **
+                                                        ** testcase.tb1_smoke.test_unmapped_decerr_write_and_read   PASS         132.00           0.01      10133.10  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                         1616.00           0.18       8850.06  **
+                                                        ****************************************************************************************************************
+                                                        
+$finish at simulation time              1616004
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1616004 ps
+CPU Time:      0.680 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:31:17 2026

@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_wrap_and_fixed_bursts" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb2_protocol.py" lineno="9" time="0.030922889709472656" sim_time_ns="632.001" ratio_time="20437.96701853508" />
+    <testcase name="test_narrow_and_unaligned_size_bursts" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb2_protocol.py" lineno="43" time="0.013130426406860352" sim_time_ns="322.001" ratio_time="24523.270609990373" />
+    <testcase name="test_cross_slave_boundary_incr_burst" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb2_protocol.py" lineno="75" time="0.014150857925415039" sim_time_ns="352.001" ratio_time="24874.887576095563" />
+    <testcase name="test_aw_w_arrival_orders" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb2_protocol.py" lineno="94" time="0.024797916412353516" sim_time_ns="572.001" ratio_time="23066.494397692528" />
+    <testcase name="test_concurrent_rw_fair_arbitration" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/04_axi4_apb4_bridge/tb/testcase/tb2_protocol.py" lineno="115" time="0.018750667572021484" sim_time_ns="362.0010000000002" ratio_time="19306.032631081056" />
+  </testsuite>
+</testsuites>

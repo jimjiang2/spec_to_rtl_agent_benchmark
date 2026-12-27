@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_live_sclk_clock_gating_48byte_tx_and_rx" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb3_corner_error.py" lineno="39" time="0.44033026695251465" sim_time_ns="14542.001" ratio_time="33025.21332599699" />
+    <testcase name="test_clk_div_zero_max_speed" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb3_corner_error.py" lineno="79" time="0.09806394577026367" sim_time_ns="3312.001" ratio_time="33773.89084219689" />
+    <testcase name="test_mid_transfer_abort_and_clean_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb3_corner_error.py" lineno="105" time="0.04516863822937012" sim_time_ns="1652.0010000000002" ratio_time="36574.07140793134" />
+    <testcase name="test_fifo_guards_clear_and_w1c" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb3_corner_error.py" lineno="143" time="0.02308201789855957" sim_time_ns="802.0010000000002" ratio_time="34745.70566250401" />
+    <testcase name="test_mid_transfer_async_reset" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/02_spi_master/tb/testcase/tb3_corner_error.py" lineno="166" time="0.03209638595581055" sim_time_ns="1174.0010000000002" ratio_time="36577.35801209313" />
+  </testsuite>
+</testsuites>

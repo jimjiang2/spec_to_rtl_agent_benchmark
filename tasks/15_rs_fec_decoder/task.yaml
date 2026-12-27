@@ -1,0 +1,32 @@
+id: 15_rs_fec_decoder
+title: Streaming Reed-Solomon RS(255,239) GF(2^8) Hardware FEC Decoder
+tier: L5
+difficulty_weight: 5.0
+top_module: rs_fec_decoder
+category: error_correction
+description: Hardware Reed-Solomon RS(255,239) decoder over GF(2^8) (primitive poly 0x11D, generator roots alpha^0..alpha^15) implementing streaming 16-syndrome evaluation, Berlekamp-Massey error locator solver, Chien search, Forney error magnitude computation, exact 0..8 byte error correction, and >8 byte uncorrectable detection with unmodified passthrough.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, zero-error codeword passthrough (err_cnt=0), single-byte error at boundary positions (byte 0 & byte 254), 2-byte error correction
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Exact 1..8 random byte error sweep, 8-byte contiguous burst error (spanning data & parity), errors strictly inside 16-byte parity region, back-to-back multi-codeword streaming, all-zero & all-0xFF codewords with 8 errors
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Uncorrectable >8 errors (9, 10, 12, 16 errors -> out_uncorr=1 & original bytes preserved unmodified), heavy in_valid gaps & out_ready backpressure stability, uncorrectable followed immediately by valid 8-error recovery, mid-codeword async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 25 randomized codewords mixing 0..8 errors (uniform & burst) + uncorrectable >8-error codewords with random backpressure verified byte-for-byte against independent Python GF(2^8) RS(255,239) codec

@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_heavy_axi4_channel_stalls" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb3_corner_error.py" lineno="9" time="0.18326520919799805" sim_time_ns="3192.001" ratio_time="17417.386605830852" />
+    <testcase name="test_cpu_resp_ready_backpressure" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb3_corner_error.py" lineno="32" time="0.0271761417388916" sim_time_ns="472.00099999999975" ratio_time="17368.212328850277" />
+    <testcase name="test_axi_slverr_propagation" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb3_corner_error.py" lineno="47" time="0.016887426376342773" sim_time_ns="292.0010000000002" ratio_time="17291.03023116998" />
+    <testcase name="test_same_set_thrashing_partial_wstrb" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb3_corner_error.py" lineno="70" time="0.20677638053894043" sim_time_ns="3782.0009999999997" ratio_time="18290.295004403404" />
+    <testcase name="test_mid_miss_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/09_wb_cache_ctrl/tb/testcase/tb3_corner_error.py" lineno="102" time="0.015588760375976562" sim_time_ns="286.0010000000002" ratio_time="18346.615965740868" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_and_r0_hardwired_zero" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/17_ooo_tomasulo_core/tb/testcase/tb1_smoke.py" lineno="20" time="0.01034235954284668" sim_time_ns="192.001" ratio_time="18564.52574526845" />
+    <testcase name="test_basic_alu_mul_divu_arithmetic" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/17_ooo_tomasulo_core/tb/testcase/tb1_smoke.py" lineno="40" time="0.011069774627685547" sim_time_ns="322.001" ratio_time="29088.306747878523" />
+    <testcase name="test_basic_load_and_non_speculative_store" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/17_ooo_tomasulo_core/tb/testcase/tb1_smoke.py" lineno="58" time="0.009194612503051758" sim_time_ns="252.0010000000001" ratio_time="27407.462785012325" />
+    <testcase name="test_correctly_predicted_branch" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/17_ooo_tomasulo_core/tb/testcase/tb1_smoke.py" lineno="77" time="0.006707668304443359" sim_time_ns="202.00099999999998" ratio_time="30114.935746925425" />
+  </testsuite>
+</testsuites>

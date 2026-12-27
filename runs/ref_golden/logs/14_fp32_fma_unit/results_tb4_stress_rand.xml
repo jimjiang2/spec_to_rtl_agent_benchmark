@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_1000_adversarial_boundary_combinations" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb4_stress_rand.py" lineno="24" time="0.47941064834594727" sim_time_ns="13442.001" ratio_time="28038.594984023228" />
+    <testcase name="test_1200_crafted_random_near_cancel_and_subnormal_sweep" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb4_stress_rand.py" lineno="40" time="0.5250973701477051" sim_time_ns="12102.001" ratio_time="23047.155990508614" />
+  </testsuite>
+</testsuites>

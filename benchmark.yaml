@@ -1,0 +1,45 @@
+name: rtl-coding-benchmark
+version: "4.0"
+simulator: vcs
+verify_framework: cocotb
+default_seed: 312
+default_timeout_sec: 180
+
+tiers:
+  Base:
+    label: "Base - Fundamental Protocol Slaves"
+    weight: 0.5
+  L1:
+    label: "L1 - Standard Peripherals"
+    weight: 0.8
+  L2:
+    label: "L2 - Industrial Hardened Peripherals & Bridges"
+    weight: 1.0
+  L3:
+    label: "L3 - Complex Multi-Clock / Cache / DMA Subsystems"
+    weight: 1.5
+  L4:
+    label: "L4 - Out-of-Order Interconnects, Memory Schedulers & Frontier Protocols"
+    weight: 3.5
+  L5:
+    label: "L5 - Frontier IEEE-754 / GF(2^8) FEC / Non-Blocking MSHR / Tomasulo OOO"
+    weight: 5.0
+
+tasks:
+  - 01_uart_ctrl
+  - 02_spi_master
+  - 03_i2c_master
+  - 04_axi4_apb4_bridge
+  - 05_spi_slave_reg
+  - 06_i2c_slave_scl
+  - 07_i2c_slave_sync
+  - 08_async_pkt_fifo
+  - 09_wb_cache_ctrl
+  - 10_sg_axi4_dma
+  - 11_can20b_ctrl
+  - 12_axi4_ooo_xbar
+  - 13_ddr_frfcfs_ctrl
+  - 14_fp32_fma_unit
+  - 15_rs_fec_decoder
+  - 16_nb_cache_mshr
+  - 17_ooo_tomasulo_core

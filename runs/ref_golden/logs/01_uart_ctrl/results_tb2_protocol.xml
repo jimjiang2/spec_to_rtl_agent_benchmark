@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_fractional_baud_rates" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb2_protocol.py" lineno="41" time="0.5237267017364502" sim_time_ns="22222.001" ratio_time="42430.52898834736" />
+    <testcase name="test_5_6_7_8_bit_data_widths" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb2_protocol.py" lineno="62" time="0.26619648933410645" sim_time_ns="11892.001" ratio_time="44673.770979279165" />
+    <testcase name="test_even_odd_mark_space_parity_and_2stop" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb2_protocol.py" lineno="83" time="1.499530553817749" sim_time_ns="65292.001" ratio_time="43541.62763390782" />
+    <testcase name="test_hardware_rts_cts_flow_control" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb2_protocol.py" lineno="102" time="0.1631150245666504" sim_time_ns="7232.001000000004" ratio_time="44336.81703579021" />
+    <testcase name="test_rx_idle_timeout_interrupt" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/testcase/tb2_protocol.py" lineno="149" time="0.09678292274475098" sim_time_ns="4452.001000000004" ratio_time="45999.86106786032" />
+  </testsuite>
+</testsuites>

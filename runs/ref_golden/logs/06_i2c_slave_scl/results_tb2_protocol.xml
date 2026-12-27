@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_write_then_sr_read_different_offset" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/06_i2c_slave_scl/tb/testcase/tb2_protocol.py" lineno="7" time="0.03881430625915527" sim_time_ns="60775.001" ratio_time="1565788.6706570925" />
+    <testcase name="test_chained_repeated_starts_rw" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/06_i2c_slave_scl/tb/testcase/tb2_protocol.py" lineno="29" time="0.05808687210083008" sim_time_ns="98275.00100000002" ratio_time="1691862.5060307842" />
+    <testcase name="test_current_address_read_auto_inc" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/06_i2c_slave_scl/tb/testcase/tb2_protocol.py" lineno="68" time="0.05271267890930176" sim_time_ns="90275.00099999999" ratio_time="1712586.0963228322" />
+    <testcase name="test_full_256_byte_register_sweep" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/06_i2c_slave_scl/tb/testcase/tb2_protocol.py" lineno="80" time="1.4114537239074707" sim_time_ns="2329150.001" ratio_time="1650178.0834528373" />
+  </testsuite>
+</testsuites>

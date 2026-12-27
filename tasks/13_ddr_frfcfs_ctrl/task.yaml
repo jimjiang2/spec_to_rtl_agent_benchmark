@@ -1,0 +1,32 @@
+id: 13_ddr_frfcfs_ctrl
+title: 4-Bank Open-Page DDR/SDRAM Out-of-Order FR-FCFS Memory Controller
+tier: L4
+difficulty_weight: 3.5
+top_module: ddr_frfcfs_ctrl
+category: memory_controller
+description: 4-Bank Open-Page DDR/SDRAM Controller with an 8-entry lookahead FR-FCFS out-of-order scheduler, mandatory row-hit overtaking across banks, strict same-address RAW/WAR/WAW hazard preservation, cycle-exact JEDEC timing enforcement (tRCD/tRP/tRAS/tCAS/tWR/tWTR/tRTW/tRFC), and bounded-latency periodic Auto-Refresh preemption.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset NOP state, single write & read with ACT/RD/WR sequence, open-page row hit (no redundant PRE/ACT), partial byte strobe WSTRB writes
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Mandatory FR-FCFS row-hit overtaking row-miss across banks, 4-bank interleaved parallelism, strict RAW/WAR/WAW same-address hazard ordering, row-conflict PRE+ACT+CAS timing, WR->RD (tWTR) & RD->WR (tRTW) bus turnaround
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: Periodic Auto-Refresh preemption under continuous traffic (bounded latency + all-bank precharge + tRFC), 8-entry queue saturation & rsp_ready backpressure without data loss, back-to-back row thrashing stress, mid-transaction async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 250+ randomized mixed-bank/row reads & writes with hot-spot same-address hazards, refresh intervals, and random backpressure checked against golden memory scoreboard & strict per-cycle JEDEC timing monitor

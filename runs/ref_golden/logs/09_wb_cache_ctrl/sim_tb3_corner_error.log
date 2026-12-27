@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/09_wb_cache_ctrl/results_tb3_corner_error.xml
+MODULE=testcase.tb3_corner_error TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/09_wb_cache_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:30 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_heavy_axi4_channel_stalls
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_cpu_resp_ready_backpressure
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_axi_slverr_propagation
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_same_set_thrashing_partial_wstrb
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb3_corner_error.test_mid_miss_async_reset_recovery
+     0.00ns INFO     cocotb.regression                  running test_heavy_axi4_channel_stalls (1/5)
+                                                          Aggressive random AW/W/B/AR/R stalls while performing dirty evictions and refills (checks AXI4 stability).
+  3192.00ns INFO     cocotb.regression                  test_heavy_axi4_channel_stalls passed
+  3192.00ns INFO     cocotb.regression                  running test_cpu_resp_ready_backpressure (2/5)
+                                                          Hold cpu_resp_ready=0 for 8 cycles on hits, misses, and NC bypasses; verify payload stability.
+  3664.00ns INFO     cocotb.regression                  test_cpu_resp_ready_backpressure passed
+  3664.00ns INFO     cocotb.regression                  running test_axi_slverr_propagation (3/5)
+                                                          Verify AXI4 SLVERR on refill read and NC write propagates to cpu_resp_err without caching bad line.
+  3956.00ns INFO     cocotb.regression                  test_axi_slverr_propagation passed
+  3956.00ns INFO     cocotb.regression                  running test_same_set_thrashing_partial_wstrb (4/5)
+                                                          Thrash 4 tags on the same set with partial byte writes and verify byte-exact coherency after FLUSH_ALL.
+  7738.00ns INFO     cocotb.regression                  test_same_set_thrashing_partial_wstrb passed
+  7738.00ns INFO     cocotb.regression                  running test_mid_miss_async_reset_recovery (5/5)
+                                                          Assert async reset while an AXI4 refill burst is stalled; verify clean recovery.
+  8024.01ns INFO     cocotb.regression                  test_mid_miss_async_reset_recovery passed
+  8024.01ns INFO     cocotb.regression                  *************************************************************************************************************************
+                                                        ** TEST                                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************************
+                                                        ** testcase.tb3_corner_error.test_heavy_axi4_channel_stalls          PASS        3192.00           0.18      17417.39  **
+                                                        ** testcase.tb3_corner_error.test_cpu_resp_ready_backpressure        PASS         472.00           0.03      17368.21  **
+                                                        ** testcase.tb3_corner_error.test_axi_slverr_propagation             PASS         292.00           0.02      17291.03  **
+                                                        ** testcase.tb3_corner_error.test_same_set_thrashing_partial_wstrb   PASS        3782.00           0.21      18290.30  **
+                                                        ** testcase.tb3_corner_error.test_mid_miss_async_reset_recovery      PASS         286.00           0.02      18346.62  **
+                                                        *************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                  8024.01           0.46      17369.85  **
+                                                        *************************************************************************************************************************
+                                                        
+$finish at simulation time              8024005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 8024005 ps
+CPU Time:      0.970 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:30:13 2026

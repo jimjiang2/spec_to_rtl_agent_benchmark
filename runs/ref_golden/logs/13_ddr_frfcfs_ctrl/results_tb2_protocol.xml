@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_mandatory_frfcfs_row_hit_overtakes_row_miss" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb2_protocol.py" lineno="7" time="0.014220952987670898" sim_time_ns="312.001" ratio_time="21939.528263014065" />
+    <testcase name="test_4bank_interleaved_parallelism" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb2_protocol.py" lineno="34" time="0.008381128311157227" sim_time_ns="232.00099999999998" ratio_time="27681.35642204079" />
+    <testcase name="test_strict_raw_war_waw_same_address_hazards" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb2_protocol.py" lineno="53" time="0.010474443435668945" sim_time_ns="292.0010000000001" ratio_time="27877.471656932154" />
+    <testcase name="test_row_conflict_pre_act_cas_sequence" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb2_protocol.py" lineno="81" time="0.022114276885986328" sim_time_ns="672.0009999999999" ratio_time="30387.654249994604" />
+    <testcase name="test_wr_rd_and_rd_wr_bus_turnaround_timing" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb2_protocol.py" lineno="99" time="0.010883569717407227" sim_time_ns="292.0010000000002" ratio_time="26829.524465026636" />
+  </testsuite>
+</testsuites>

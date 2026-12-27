@@ -1,0 +1,86 @@
+mkdir -p /data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build
+echo "acc+=rw,wn:*" > /data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/pli.tab
+cd /data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build && \
+TOPLEVEL=harness \
+/home/synopsys/vcs-mx/O-2018.09-SP2/bin/vcs -top harness +ntb_random_seed=312 -debug_access+r+w-memcbk -debug_region+cell +vpi -P pli.tab +define+COCOTB_SIM=1 -sverilog \
+-timescale=1ns/1ps \
+-full64 -debug -load /home/ubuntu/.local/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_vcs.so -full64 -LDFLAGS -Wl,--no-as-needed -sverilog -debug_access+all -kdb -lca -timescale=1ns/1ps /data/rtl_coding_benchmark/runs/ref_golden/submissions/01_uart_ctrl/rtl/uart_ctrl.sv /data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/harness.sv
+
+Warning-[DBGACC_DBG] Multiple debug options being used
+  The debug switches '-debug_access' and '-debug*' are being used together.  
+  For better performance, consider using only '-debug_access'.
+
+                         Chronologic VCS (TM)
+       Version O-2018.09-SP2_Full64 -- Sat Dec 26 07:26:24 2026
+               Copyright (c) 1991-2018 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+
+Warning-[UNK_COMP_ARG] Unknown compile time plus argument used
+  Unknown compile time plus argument 'ntb_random_seed=312' is ignored.
+
+ + use `+plusarg_save' to bind in runtime plusargs;
+ + use `+plusarg_ignore' to suppress this message.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+
+Warning-[VPI-CT-NS] VPI function is not supported
+  The VPI function 'vpi_register_cb' is not supported in the compiler.
+
+     -.--ns ERROR    gpi                                ..b/vpi/VpiCbHdl.cpp:72   in arm_callback                    VPI: Unable to register a callback handle for VPI type cbStartOfSimulation(11)
+
+Warning-[VPI-CT-NS] VPI function is not supported
+  The VPI function 'vpi_chk_error' is not supported in the compiler.
+
+
+Warning-[VPI-CT-NS] VPI function is not supported
+  The VPI function 'vpi_register_cb' is not supported in the compiler.
+
+     -.--ns ERROR    gpi                                ..b/vpi/VpiCbHdl.cpp:72   in arm_callback                    VPI: Unable to register a callback handle for VPI type cbEndOfSimulation(12)
+
+Warning-[VPI-CT-NS] VPI function is not supported
+  The VPI function 'vpi_chk_error' is not supported in the compiler.
+
+
+Warning-[LCA_FEATURES_ENABLED] Usage warning
+  LCA features enabled by '-lca' argument on the command line.  For more 
+  information regarding list of LCA features please refer to Chapter "LCA 
+  features" in the VCS/VCS-MX Release Notes
+
+
+Warning-[DBGACC_CMB] Illegal '-debug_access' usage
+  The combination of options '-debug_access+nomemcbk and (-debug_all, -debug, 
+  or -debug_pp)' is not valid.  Ignoring the option '-debug_access=nomemcbk'
+  Please recompile using the '-debug_access<+options>' switch and incremental 
+  options as required.  Recommended options are '-debug_access' for 
+  post-process debug, '-debug_access+class' for testbench debug, and 
+  '-debug_access+all' for all debug capabilities.  Refer the VCS user guide 
+  for more granular options for debug control under the switch '-debug_access'
+  and refer to '-debug_region' for region control.
+
+Parsing design file '/data/rtl_coding_benchmark/runs/ref_golden/submissions/01_uart_ctrl/rtl/uart_ctrl.sv'
+Parsing design file '/data/rtl_coding_benchmark/tasks/01_uart_ctrl/tb/harness.sv'
+Top Level Modules:
+       harness
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+1 module and 0 UDP read.
+recompiling module harness
+make[1]: Entering directory '/data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/csrc'
+/usr/bin/ld: warning: rmar_nd.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+make[1]: Leaving directory '/data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/csrc'
+make[1]: Entering directory '/data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/csrc'
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++  -o ../simv -no-pie    -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ -Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -Wl,--no-as-needed -rdynamic  -Wl,-rpath=/home/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib -L/home/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib   objs/amcQw_d.o  _1281583_archive_1.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o          -lzerosoft_rt_stubs -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /home/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib/vcs_tls.o   -Wl,-whole-archive -lvcsucli -Wl,-no-whole-archive       _vcs_pli_stub_.o   /home/synopsys/vcs-mx/O-2018.09-SP2/linux64/lib/vcs_save_restore_new.o /home/synopsys/verdi/Verdi_O-2018.09-SP2/share/PLI/VCS/LINUX64/pli.a -ldl -lm  -lc -lpthread -ldl 
+/usr/bin/ld: warning: rmar_nd.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+../simv up to date
+make[1]: Leaving directory '/data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/csrc'
+CPU time: .675 seconds to compile + .454 seconds to elab + .399 seconds to link
+Verdi KDB elaboration done and the database successfully generated: 0 error(s), 0 warning(s)

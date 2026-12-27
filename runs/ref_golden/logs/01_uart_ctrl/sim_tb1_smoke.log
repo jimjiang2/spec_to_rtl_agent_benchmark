@@ -1,0 +1,48 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/01_uart_ctrl/results_tb1_smoke.xml
+MODULE=testcase.tb1_smoke TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/01_uart_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:26 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_reset_values
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_csr_rw_and_pstrb
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_loopback_8n1
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb1_smoke.test_external_8n1_tx_and_rx
+     0.00ns INFO     cocotb.regression                  running test_reset_values (1/4)
+                                                          Verify post-reset txd=1, rts_n=1, irq=0, and all CSR defaults.
+   192.00ns INFO     cocotb.regression                  test_reset_values passed
+   192.00ns INFO     cocotb.regression                  running test_csr_rw_and_pstrb (2/4)
+                                                          Verify CSR byte-strobe writes on BAUD_CFG and WATERMARK.
+   404.00ns INFO     cocotb.regression                  test_csr_rw_and_pstrb passed
+   404.00ns INFO     cocotb.regression                  running test_loopback_8n1 (3/4)
+                                                          Basic 8N1 internal loopback at 16 cycles/bit.
+  2136.00ns INFO     cocotb.regression                  test_loopback_8n1 passed
+  2136.00ns INFO     cocotb.regression                  running test_external_8n1_tx_and_rx (4/4)
+                                                          Verify external TX capture and external RX reception at 16 cycles/bit.
+  5698.00ns INFO     cocotb.regression                  test_external_8n1_tx_and_rx passed
+  5698.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** testcase.tb1_smoke.test_reset_values             PASS         192.00           0.03       6503.93  **
+                                                        ** testcase.tb1_smoke.test_csr_rw_and_pstrb         PASS         212.00           0.01      39491.77  **
+                                                        ** testcase.tb1_smoke.test_loopback_8n1             PASS        1732.00           0.04      42577.55  **
+                                                        ** testcase.tb1_smoke.test_external_8n1_tx_and_rx   PASS        3562.00           0.09      38109.04  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                 5698.00           0.19      30757.54  **
+                                                        ********************************************************************************************************
+                                                        
+$finish at simulation time              5698004
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 5698004 ps
+CPU Time:      0.670 seconds;       Data structure size:   8.0Mb
+Sat Dec 26 07:26:30 2026

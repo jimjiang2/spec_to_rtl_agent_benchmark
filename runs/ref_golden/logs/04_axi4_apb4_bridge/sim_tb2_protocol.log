@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/04_axi4_apb4_bridge/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/04_axi4_apb4_bridge/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:27 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_wrap_and_fixed_bursts
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_narrow_and_unaligned_size_bursts
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_cross_slave_boundary_incr_burst
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_aw_w_arrival_orders
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_concurrent_rw_fair_arbitration
+     0.00ns INFO     cocotb.regression                  running test_wrap_and_fixed_bursts (1/5)
+                                                          Verify exact AXI4 WRAP 4-beat and 8-beat address wrapping, plus FIXED FIFO-register burst.
+   632.00ns INFO     cocotb.regression                  test_wrap_and_fixed_bursts passed
+   632.00ns INFO     cocotb.regression                  running test_narrow_and_unaligned_size_bursts (2/5)
+                                                          Test 1-byte (SIZE=0) and 2-byte (SIZE=1) INCR bursts plus unaligned 4-byte INCR.
+   954.00ns INFO     cocotb.regression                  test_narrow_and_unaligned_size_bursts passed
+   954.00ns INFO     cocotb.regression                  running test_cross_slave_boundary_incr_burst (3/5)
+                                                          4-beat INCR burst crossing from Slave 0 (0x0000_FFF8..FFFC) into Slave 1 (0x0001_0000..0004).
+  1306.00ns INFO     cocotb.regression                  test_cross_slave_boundary_incr_burst passed
+  1306.00ns INFO     cocotb.regression                  running test_aw_w_arrival_orders (4/5)
+                                                          Verify AW-before-W, W-before-AW, and simultaneous AW+W without deadlock.
+  1878.00ns INFO     cocotb.regression                  test_aw_w_arrival_orders passed
+  1878.00ns INFO     cocotb.regression                  running test_concurrent_rw_fair_arbitration (5/5)
+                                                          Present continuous concurrent Read and Write requests; verify fair alternating arbitration (no starvation).
+  2240.01ns INFO     cocotb.regression                  test_concurrent_rw_fair_arbitration passed
+  2240.01ns INFO     cocotb.regression                  *********************************************************************************************************************
+                                                        ** TEST                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_wrap_and_fixed_bursts              PASS         632.00           0.03      20437.97  **
+                                                        ** testcase.tb2_protocol.test_narrow_and_unaligned_size_bursts   PASS         322.00           0.01      24523.27  **
+                                                        ** testcase.tb2_protocol.test_cross_slave_boundary_incr_burst    PASS         352.00           0.01      24874.89  **
+                                                        ** testcase.tb2_protocol.test_aw_w_arrival_orders                PASS         572.00           0.02      23066.49  **
+                                                        ** testcase.tb2_protocol.test_concurrent_rw_fair_arbitration     PASS         362.00           0.02      19306.03  **
+                                                        *********************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                              2240.01           0.11      19505.44  **
+                                                        *********************************************************************************************************************
+                                                        
+$finish at simulation time              2240005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2240005 ps
+CPU Time:      0.630 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:27:46 2026

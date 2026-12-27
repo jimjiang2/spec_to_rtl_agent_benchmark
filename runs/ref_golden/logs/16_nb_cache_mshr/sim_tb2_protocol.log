@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/16_nb_cache_mshr/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/16_nb_cache_mshr/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:32 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_mandatory_hit_under_miss
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_mandatory_miss_under_miss_and_ooo_axi_returns
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_mshr_secondary_miss_coalescing_and_merged_store_to_load
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_victim_write_buffer_coherency_no_stale_ram_read
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_same_set_three_way_conflict_integrity
+     0.00ns INFO     cocotb.regression                  running test_mandatory_hit_under_miss (1/5)
+                                                          ANTI-BLOCKING CONTRACT: Freeze AXI R on Miss #1; 4 Hits to resident lines MUST complete BEFORE Miss #1 returns!
+   362.00ns INFO     cocotb.regression                  test_mandatory_hit_under_miss passed
+   362.00ns INFO     cocotb.regression                  running test_mandatory_miss_under_miss_and_ooo_axi_returns (2/5)
+                                                          Issue 4 concurrent misses across Sets 0..3 -> ALL 4 ARs must fire before R returns, then R returns IN REVERSE!
+   684.00ns INFO     cocotb.regression                  test_mandatory_miss_under_miss_and_ooo_axi_returns passed
+   684.00ns INFO     cocotb.regression                  running test_mshr_secondary_miss_coalescing_and_merged_store_to_load (3/5)
+                                                          4 CPU reqs to SAME in-flight line (Load w0, partial Store w1, Load w1, Load w3) -> STRICTLY 1 AR + exact St->Ld!
+  1116.00ns INFO     cocotb.regression                  test_mshr_secondary_miss_coalescing_and_merged_store_to_load passed
+  1116.00ns INFO     cocotb.regression                  running test_victim_write_buffer_coherency_no_stale_ram_read (4/5)
+                                                          Evict dirty line while AXI AW/B is stalled -> re-read evicted line -> MUST NEVER read stale RAM!
+  1948.00ns INFO     cocotb.regression                  test_victim_write_buffer_coherency_no_stale_ram_read passed
+  1948.00ns INFO     cocotb.regression                  running test_same_set_three_way_conflict_integrity (5/5)
+                                                          Issue 3 distinct-tag dirty stores to the EXACT SAME set back-to-back, then read all 3 back.
+  2490.01ns INFO     cocotb.regression                  test_same_set_three_way_conflict_integrity passed
+  2490.01ns INFO     cocotb.regression                  ********************************************************************************************************************************************
+                                                        ** TEST                                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_mandatory_hit_under_miss                                  PASS         362.00           0.02      19922.35  **
+                                                        ** testcase.tb2_protocol.test_mandatory_miss_under_miss_and_ooo_axi_returns             PASS         322.00           0.01      25073.24  **
+                                                        ** testcase.tb2_protocol.test_mshr_secondary_miss_coalescing_and_merged_store_to_load   PASS         432.00           0.02      27730.58  **
+                                                        ** testcase.tb2_protocol.test_victim_write_buffer_coherency_no_stale_ram_read           PASS         832.00           0.04      23317.44  **
+                                                        ** testcase.tb2_protocol.test_same_set_three_way_conflict_integrity                     PASS         542.00           0.02      24036.42  **
+                                                        ********************************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                                     2490.01           0.12      21184.26  **
+                                                        ********************************************************************************************************************************************
+                                                        
+$finish at simulation time              2490005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2490005 ps
+CPU Time:      0.630 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:32:42 2026

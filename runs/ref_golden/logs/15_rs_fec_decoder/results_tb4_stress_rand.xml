@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_20_correctable_codewords" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb4_stress_rand.py" lineno="8" time="4.304725408554077" sim_time_ns="159882.001" ratio_time="37141.045206342926" />
+    <testcase name="test_random_mixed_correctable_and_uncorrectable" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb4_stress_rand.py" lineno="30" time="2.117154598236084" sim_time_ns="78372.00100000002" ratio_time="37017.608948017296" />
+  </testsuite>
+</testsuites>

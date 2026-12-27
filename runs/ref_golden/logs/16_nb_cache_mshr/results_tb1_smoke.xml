@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_outputs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb1_smoke.py" lineno="8" time="0.003186941146850586" sim_time_ns="10.001" ratio_time="3138.1188227724992" />
+    <testcase name="test_cold_read_miss_then_hit" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb1_smoke.py" lineno="22" time="0.010718584060668945" sim_time_ns="232.001" ratio_time="21644.743250305848" />
+    <testcase name="test_write_allocate_and_partial_strobe_hit" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb1_smoke.py" lineno="45" time="0.00852656364440918" sim_time_ns="212.00099999999998" ratio_time="24863.59204496267" />
+    <testcase name="test_dirty_eviction_writeback_to_axi4" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/16_nb_cache_mshr/tb/testcase/tb1_smoke.py" lineno="66" time="0.027241945266723633" sim_time_ns="702.001" ratio_time="25769.12159270442" />
+  </testsuite>
+</testsuites>

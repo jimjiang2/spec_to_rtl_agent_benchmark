@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_hiz_and_zero_regs" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb1_smoke.py" lineno="9" time="0.5844237804412842" sim_time_ns="102155.001" ratio_time="174796.10587177894" />
+    <testcase name="test_1mhz_single_write_and_sr_read" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb1_smoke.py" lineno="19" time="0.7685277462005615" sim_time_ns="135405.001" ratio_time="176187.52435343244" />
+    <testcase name="test_3mhz_burst_auto_inc" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb1_smoke.py" lineno="30" time="0.4293324947357178" sim_time_ns="64904.74299999999" ratio_time="151175.93891874666" />
+    <testcase name="test_wrong_slave_id_nack" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb1_smoke.py" lineno="41" time="0.09210515022277832" sim_time_ns="14738.277000000002" ratio_time="160015.77506091632" />
+  </testsuite>
+</testsuites>

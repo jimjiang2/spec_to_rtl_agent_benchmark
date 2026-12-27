@@ -1,0 +1,53 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/13_ddr_frfcfs_ctrl/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/13_ddr_frfcfs_ctrl/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:31 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_mandatory_frfcfs_row_hit_overtakes_row_miss
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_4bank_interleaved_parallelism
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_strict_raw_war_waw_same_address_hazards
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_row_conflict_pre_act_cas_sequence
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_wr_rd_and_rd_wr_bus_turnaround_timing
+     0.00ns INFO     cocotb.regression                  running test_mandatory_frfcfs_row_hit_overtakes_row_miss (1/5)
+                                                          ANTI-IN-ORDER CONTRACT: Older Bank0 Row-Miss vs Younger Bank1 Row-Hit -> Row-Hit MUST complete FIRST!
+   312.00ns INFO     cocotb.regression                  test_mandatory_frfcfs_row_hit_overtakes_row_miss passed
+   312.00ns INFO     cocotb.regression                  running test_4bank_interleaved_parallelism (2/5)
+                                                          Open and access all 4 banks concurrently; verify pipelined interleaving beats serial latency.
+   544.00ns INFO     cocotb.regression                  test_4bank_interleaved_parallelism passed
+   544.00ns INFO     cocotb.regression                  running test_strict_raw_war_waw_same_address_hazards (3/5)
+                                                          Same-address WR->RD (RAW), RD->WR (WAR), WR->WR (WAW) must preserve strict FIFO order!
+   836.00ns INFO     cocotb.regression                  test_strict_raw_war_waw_same_address_hazards passed
+   836.00ns INFO     cocotb.regression                  running test_row_conflict_pre_act_cas_sequence (4/5)
+                                                          Switch rows on same bank (Row 1 -> Row 2 -> Row 3) verifying exact tRAS, tWR, tRP, tRCD.
+  1508.00ns INFO     cocotb.regression                  test_row_conflict_pre_act_cas_sequence passed
+  1508.00ns INFO     cocotb.regression                  running test_wr_rd_and_rd_wr_bus_turnaround_timing (5/5)
+                                                          Alternating WR and RD across open banks to stress tWTR and tRTW turnarounds.
+  1800.01ns INFO     cocotb.regression                  test_wr_rd_and_rd_wr_bus_turnaround_timing passed
+  1800.01ns INFO     cocotb.regression                  ********************************************************************************************************************************
+                                                        ** TEST                                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_mandatory_frfcfs_row_hit_overtakes_row_miss   PASS         312.00           0.01      21939.53  **
+                                                        ** testcase.tb2_protocol.test_4bank_interleaved_parallelism                 PASS         232.00           0.01      27681.36  **
+                                                        ** testcase.tb2_protocol.test_strict_raw_war_waw_same_address_hazards       PASS         292.00           0.01      27877.47  **
+                                                        ** testcase.tb2_protocol.test_row_conflict_pre_act_cas_sequence             PASS         672.00           0.02      30387.65  **
+                                                        ** testcase.tb2_protocol.test_wr_rd_and_rd_wr_bus_turnaround_timing         PASS         292.00           0.01      26829.52  **
+                                                        ********************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                         1800.01           0.08      23220.05  **
+                                                        ********************************************************************************************************************************
+                                                        
+$finish at simulation time              1800005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1800005 ps
+CPU Time:      0.590 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:31:38 2026

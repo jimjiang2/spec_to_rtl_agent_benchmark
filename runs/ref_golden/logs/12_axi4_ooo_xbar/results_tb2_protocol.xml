@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_true_4x4_parallel_concurrency" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/12_axi4_ooo_xbar/tb/testcase/tb2_protocol.py" lineno="7" time="0.02042078971862793" sim_time_ns="142.001" ratio_time="6953.746743225415" />
+    <testcase name="test_mandatory_different_id_ooo_read_and_write_overtaking" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/12_axi4_ooo_xbar/tb/testcase/tb2_protocol.py" lineno="26" time="0.01967930793762207" sim_time_ns="202.001" ratio_time="10264.639419246194" />
+    <testcase name="test_strict_same_id_ordering_across_slaves" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/12_axi4_ooo_xbar/tb/testcase/tb2_protocol.py" lineno="86" time="0.07636165618896484" sim_time_ns="682.001" ratio_time="8931.197069800552" />
+    <testcase name="test_multimaster_fair_round_robin_contention" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/12_axi4_ooo_xbar/tb/testcase/tb2_protocol.py" lineno="134" time="0.024548768997192383" sim_time_ns="252.00099999999998" ratio_time="10265.32124803574" />
+    <testcase name="test_w_channel_strict_aw_order_under_contention" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/12_axi4_ooo_xbar/tb/testcase/tb2_protocol.py" lineno="155" time="0.025852203369140625" sim_time_ns="262.0010000000002" ratio_time="10134.571365500968" />
+  </testsuite>
+</testsuites>

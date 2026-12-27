@@ -1,0 +1,8 @@
+run_id: ref_golden
+timestamp: '2026-12-26T07:26:19'
+agent: golden
+model: ref_rtl
+mode: ref_golden
+seed: 312
+submission_dir: tasks/*/ref_rtl
+notes: Full 17-task v4.0 Golden Reference verification

@@ -1,0 +1,32 @@
+id: 16_nb_cache_mshr
+title: Non-Blocking 2-Way Write-Back Cache with 4-Entry MSHR & Victim Write-Buffer
+tier: L5
+difficulty_weight: 5.0
+top_module: nb_cache_mshr
+category: memory_subsystem
+description: Non-blocking 2-way set-associative Write-Back Cache (16 sets, 16B lines) with 4-entry MSHR and 2-entry Victim Write-Buffer supporting mandatory Hit-Under-Miss, Miss-Under-Miss with out-of-order AXI4 refill returns, secondary miss coalescing with byte-masked Store-to-Load forwarding, coherent Victim Write-Buffer hazard protection, and same-set conflict handling.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, cold read miss refill + subsequent hit (1 AR total), write-allocate + byte-strobe hit, dirty eviction write-back to AXI4
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 5
+    timeout_sec: 180
+    description: Mandatory Hit-Under-Miss (4 hits complete while Miss #1 AXI R is frozen), mandatory Miss-Under-Miss with reverse out-of-order AXI4 RID returns, MSHR secondary-miss coalescing (strictly 1 AR) + merged Store-to-Load forwarding, Victim Write-Buffer coherency (no stale RAM read while WB is stalled), same-set 3-way conflict + dirty LRU eviction
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 4
+    timeout_sec: 180
+    description: 4-entry MSHR full & 4-entry per-MSHR merge saturation backpressure, heavy cpu_rsp_ready & AXI AR/R/AW/W/B stalls, partial-strobe write-miss + secondary partial-strobe writes + eviction verify, mid-refill async reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: Randomized multi-set/hot-line loads & partial stores with out-of-order AXI4 latencies and heavy backpressure verified against golden memory scoreboard

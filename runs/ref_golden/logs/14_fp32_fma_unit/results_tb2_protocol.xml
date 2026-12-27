@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_all_five_rounding_modes_ties_and_directed" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb2_protocol.py" lineno="9" time="0.019820690155029297" sim_time_ns="502.001" ratio_time="25327.120098924628" />
+    <testcase name="test_full_subnormal_inputs_and_outputs" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb2_protocol.py" lineno="28" time="0.018773317337036133" sim_time_ns="552.001" ratio_time="29403.48741194549" />
+    <testcase name="test_catastrophic_cancellation_up_to_48bits" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb2_protocol.py" lineno="48" time="0.01116800308227539" sim_time_ns="352.001" ratio_time="31518.70548447974" />
+    <testcase name="test_overflow_inf_vs_max_finite" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb2_protocol.py" lineno="64" time="0.012923479080200195" sim_time_ns="402.001" ratio_time="31106.252233262614" />
+    <testcase name="test_exact_signed_zero_rules" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/14_fp32_fma_unit/tb/testcase/tb2_protocol.py" lineno="83" time="0.020889759063720703" sim_time_ns="652.0010000000002" ratio_time="31211.513642219645" />
+  </testsuite>
+</testsuites>

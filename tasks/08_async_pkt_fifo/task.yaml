@@ -1,0 +1,32 @@
+id: 08_async_pkt_fifo
+title: Dual-Clock Packet-Aware Async AXI-Stream FIFO (Store-and-Forward + Atomic Drop)
+tier: L3
+difficulty_weight: 1.5
+top_module: async_pkt_fifo
+category: cdc_datapath
+description: Asynchronous dual-clock (s_clk / m_clk) store-and-forward AXI-Stream packet FIFO with multi-beat commit CDC, atomic write-pointer rollback on tuser_err or overflow, drop counters, and strict AXI-Stream stability under backpressure.
+tbs:
+  - name: tb1_smoke
+    module: testcase.tb1_smoke
+    weight: 0.15
+    expected_tests: 4
+    timeout_sec: 120
+    description: Reset outputs, basic multi-beat packet transfer, store-and-forward gating before tlast, single-beat packet
+  - name: tb2_protocol
+    module: testcase.tb2_protocol
+    weight: 0.35
+    expected_tests: 4
+    timeout_sec: 180
+    description: Asymmetric clock ratios (s_clk 7x faster, m_clk 7x faster, irrational 10ns vs 13.7ns), back-to-back 1-beat packet burst, full-capacity backpressure mode, strict AXI-Stream stability under m_axis_tready stalls
+  - name: tb3_corner_error
+    module: testcase.tb3_corner_error
+    weight: 0.30
+    expected_tests: 5
+    timeout_sec: 180
+    description: Atomic drop & rollback on tuser_err (first/mid/last beat), drop_on_overflow=1 atomic rollback & drop_ovf_cnt, oversized packet (>DEPTH) drop without deadlock, mixed good+error+overflow sequence, mid-packet dual-domain reset recovery
+  - name: tb4_stress_rand
+    module: testcase.tb4_stress_rand
+    weight: 0.20
+    expected_tests: 2
+    timeout_sec: 240
+    description: 150+ randomized variable-length packets with error/overflow injection & random backpressure across fast->slow and slow->fast irrational clocks vs golden packet scoreboard

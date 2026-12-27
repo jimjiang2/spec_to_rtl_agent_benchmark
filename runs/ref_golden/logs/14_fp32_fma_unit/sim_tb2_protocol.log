@@ -1,0 +1,67 @@
+rm -f /data/rtl_coding_benchmark/runs/ref_golden/logs/14_fp32_fma_unit/results_tb2_protocol.xml
+MODULE=testcase.tb2_protocol TESTCASE= TOPLEVEL=harness TOPLEVEL_LANG=verilog \
+ /data/rtl_coding_benchmark/runs/ref_golden/work/14_fp32_fma_unit/sim_build/simv +define+COCOTB_SIM=1  -full64 +ntb_random_seed=312 
+
+Warning-[RT_UO] Unsupported option
+  Unsupported option '-full64' is ignored
+
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2_Full64; Runtime version O-2018.09-SP2_Full64;  Dec 26 07:31 2026
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Chronologic Simulation VCS Release version O-2018.09-SP2_Full64
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/ubuntu/.local/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 312
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_all_five_rounding_modes_ties_and_directed
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_full_subnormal_inputs_and_outputs
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_catastrophic_cancellation_up_to_48bits
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_overflow_inf_vs_max_finite
+     0.00ns INFO     cocotb.regression                  Found test testcase.tb2_protocol.test_exact_signed_zero_rules
+     0.00ns INFO     cocotb.regression                  running test_all_five_rounding_modes_ties_and_directed (1/5)
+                                                          Test exact halfway ties (even vs odd LSB) & tiny positive/negative remainders across all 5 rounding modes.
+   502.00ns INFO     cocotb.regression                  test_all_five_rounding_modes_ties_and_directed passed
+   502.00ns INFO     cocotb.regression                  running test_full_subnormal_inputs_and_outputs (2/5)
+                                                          Subnormal A, B, C, subnormal*subnormal underflow, and normal*normal -> subnormal outputs.
+  1054.00ns INFO     cocotb.regression                  test_full_subnormal_inputs_and_outputs passed
+  1054.00ns INFO     cocotb.regression                  running test_catastrophic_cancellation_up_to_48bits (3/5)
+                                                          Exact and near-exact cancellation up to 48 bits leaving tiny normal or subnormal results.
+  1406.00ns INFO     cocotb.regression                  test_catastrophic_cancellation_up_to_48bits passed
+  1406.00ns INFO     cocotb.regression                  running test_overflow_inf_vs_max_finite (4/5)
+                                                          Overflow for both positive and negative results across all 5 rounding modes (Inf vs MAX_FINITE).
+  1808.00ns INFO     cocotb.regression                  test_overflow_inf_vs_max_finite passed
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+UnicodeEncodeError: 'ascii' codec can't encode character '\xb1' in position 167: ordinal not in range(128)
+Call stack:
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/cocotb/scheduler.py", line 350, in _test_completed
+    self._handle_result(test)
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/cocotb/regression.py", line 346, in _handle_result
+    self._execute()
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/cocotb/regression.py", line 550, in _execute
+    return self._start_test()
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/cocotb/regression.py", line 559, in _start_test
+    self.log.info(
+Message: 'running test_exact_signed_zero_rules (5/5)\n  Check all \xb10*\xb10 + \xb10 and exact non-zero cancellation sign rules across all 5 rounding modes.'
+Arguments: ()
+  2460.01ns INFO     cocotb.regression                  test_exact_signed_zero_rules passed
+  2460.01ns INFO     cocotb.regression                  ******************************************************************************************************************************
+                                                        ** TEST                                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************************************
+                                                        ** testcase.tb2_protocol.test_all_five_rounding_modes_ties_and_directed   PASS         502.00           0.02      25327.12  **
+                                                        ** testcase.tb2_protocol.test_full_subnormal_inputs_and_outputs           PASS         552.00           0.02      29403.49  **
+                                                        ** testcase.tb2_protocol.test_catastrophic_cancellation_up_to_48bits      PASS         352.00           0.01      31518.71  **
+                                                        ** testcase.tb2_protocol.test_overflow_inf_vs_max_finite                  PASS         402.00           0.01      31106.25  **
+                                                        ** testcase.tb2_protocol.test_exact_signed_zero_rules                     PASS         652.00           0.02      31211.51  **
+                                                        ******************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                       2460.01           0.10      23970.84  **
+                                                        ******************************************************************************************************************************
+                                                        
+$finish at simulation time              2460005
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2460005 ps
+CPU Time:      0.610 seconds;       Data structure size:   0.0Mb
+Sat Dec 26 07:31:55 2026

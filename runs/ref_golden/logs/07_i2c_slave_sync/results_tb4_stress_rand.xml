@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_mixed_speed_i2c_scoreboard" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb4_stress_rand.py" lineno="10" time="16.41394567489624" sim_time_ns="2779525.222" ratio_time="169339.24828635517" />
+    <testcase name="test_random_3mhz_chained_sr_stress" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/07_i2c_slave_sync/tb/testcase/tb4_stress_rand.py" lineno="58" time="7.34592604637146" sim_time_ns="1162567.0189999999" ratio_time="158260.10385365272" />
+  </testsuite>
+</testsuites>

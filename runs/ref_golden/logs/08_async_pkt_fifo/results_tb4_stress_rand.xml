@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_random_backpressure_and_errors_fast_to_slow" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb4_stress_rand.py" lineno="9" time="0.9545435905456543" sim_time_ns="16177.426" ratio_time="16947.812714087107" />
+    <testcase name="test_random_drop_on_overflow_and_errors" classname="testcase.tb4_stress_rand" file="/data/rtl_coding_benchmark/tasks/08_async_pkt_fifo/tb/testcase/tb4_stress_rand.py" lineno="41" time="0.6963636875152588" sim_time_ns="9646.001" ratio_time="13851.958643074186" />
+  </testsuite>
+</testsuites>

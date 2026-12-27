@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_reset_nop_state" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb1_smoke.py" lineno="8" time="0.0030159950256347656" sim_time_ns="10.001" ratio_time="3315.9869015019763" />
+    <testcase name="test_single_write_and_read" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb1_smoke.py" lineno="20" time="0.008189916610717773" sim_time_ns="202.001" ratio_time="24664.597895374227" />
+    <testcase name="test_open_page_row_hit_no_redundant_pre_act" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb1_smoke.py" lineno="35" time="0.00735163688659668" sim_time_ns="162.00099999999998" ratio_time="22036.044829057886" />
+    <testcase name="test_partial_wstrb_byte_masking" classname="testcase.tb1_smoke" file="/data/rtl_coding_benchmark/tasks/13_ddr_frfcfs_ctrl/tb/testcase/tb1_smoke.py" lineno="48" time="0.011070728302001953" sim_time_ns="202.00100000000003" ratio_time="18246.40570065039" />
+  </testsuite>
+</testsuites>

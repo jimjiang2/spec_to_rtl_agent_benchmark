@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_arbitration_lost_and_seamless_rx_takeover" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb3_corner_error.py" lineno="25" time="0.1299893856048584" sim_time_ns="6222.001" ratio_time="47865.45432958374" />
+    <testcase name="test_rx_stuff_and_crc_error_active_flag" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb3_corner_error.py" lineno="78" time="0.17871785163879395" sim_time_ns="8772.001" ratio_time="49082.959086421106" />
+    <testcase name="test_tec_escalation_active_passive_busoff_and_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb3_corner_error.py" lineno="105" time="3.5807127952575684" sim_time_ns="173262.001" ratio_time="48387.57278424417" />
+    <testcase name="test_listen_only_mode_receives_without_acking" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb3_corner_error.py" lineno="152" time="0.11136746406555176" sim_time_ns="5312.000999999989" ratio_time="47697.96138011461" />
+    <testcase name="test_mid_frame_async_reset_recovery" classname="testcase.tb3_corner_error" file="/data/rtl_coding_benchmark/tasks/11_can20b_ctrl/tb/testcase/tb3_corner_error.py" lineno="166" time="0.11137866973876953" sim_time_ns="5084.001000000018" ratio_time="45646.09194852271" />
+  </testsuite>
+</testsuites>

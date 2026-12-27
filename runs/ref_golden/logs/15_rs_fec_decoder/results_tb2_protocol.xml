@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="312" />
+    <testcase name="test_exact_1_to_8_error_sweep" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb2_protocol.py" lineno="8" time="1.7012147903442383" sim_time_ns="62712.001" ratio_time="36863.070645718006" />
+    <testcase name="test_8byte_contiguous_burst_spanning_data_and_parity" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb2_protocol.py" lineno="23" time="0.22159862518310547" sim_time_ns="7902.000999999997" ratio_time="35659.0705085405" />
+    <testcase name="test_parity_region_only_8_errors" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb2_protocol.py" lineno="35" time="0.21063923835754395" sim_time_ns="7902.001000000004" ratio_time="37514.38270293668" />
+    <testcase name="test_back_to_back_multi_codeword_streaming" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb2_protocol.py" lineno="47" time="0.7747092247009277" sim_time_ns="28662.001000000004" ratio_time="36997.10818735225" />
+    <testcase name="test_all_zero_and_all_ff_codewords_with_8_errors" classname="testcase.tb2_protocol" file="/data/rtl_coding_benchmark/tasks/15_rs_fec_decoder/tb/testcase/tb2_protocol.py" lineno="61" time="0.4232032299041748" sim_time_ns="15732.001000000004" ratio_time="37173.63169360067" />
+  </testsuite>
+</testsuites>
